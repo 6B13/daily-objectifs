@@ -434,17 +434,17 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)!important}
     </div>
     <h2>Matières</h2>
     <div class="list" id="subjects"></div>
+    <h2>Ajouter une matière</h2>
+    <form class="glass gf" id="subForm">
+      <div class="row"><input id="sbN" placeholder="Nom, ex : Mathématiques" autocomplete="off" style="flex:2"><label style="flex:1">Coef<input type="number" inputmode="decimal" step="0.5" id="sbC" value="1"></label></div>
+      <button class="btn">Ajouter la matière</button>
+    </form>
     <h2>Ajouter une note</h2>
     <form class="glass gf" id="noteForm">
       <select id="nSub" aria-label="Matière"></select>
       <div class="row"><label>Note<input type="number" inputmode="decimal" step="0.25" id="nV" placeholder="15"></label><label>Sur<input type="number" inputmode="decimal" id="nMax" value="20"></label><label>Coef<input type="number" inputmode="decimal" step="0.5" id="nC" value="1"></label></div>
       <input id="nL" placeholder="Intitulé (facultatif), ex : Contrôle chapitre 3" autocomplete="off">
       <button class="btn">Ajouter la note</button>
-    </form>
-    <h2>Ajouter une matière</h2>
-    <form class="glass gf" id="subForm">
-      <div class="row"><input id="sbN" placeholder="Nom, ex : Mathématiques" autocomplete="off" style="flex:2"><label style="flex:1">Coef<input type="number" inputmode="decimal" step="0.5" id="sbC" value="1"></label></div>
-      <button class="btn">Ajouter la matière</button>
     </form>
   </section>
 
