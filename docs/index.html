@@ -21,6 +21,8 @@
 --hot:#2d1e3a;--hotink:#fff;
 --yel:#ffd166;--pea:#ffb4a2;--min:#a8e6cf;--lil:#c9b6ff;--deep:#2d1e3a;--ok:#2d1e3a}
 :root[data-theme]{color-scheme:light}
+html.night{color-scheme:dark;--bg:#1b1326;--card:#2a1f38;--line:#3a2d4a;--ink:#f7efff;--mute:#bcaccc;--hot:#c9b6ff;--hotink:#2d1e3a;--ok:#a8e6cf}
+.hbtns{display:flex;gap:8px}.moon{background:var(--lil)}html.night .moon{background:var(--yel)}html.night nav .wrap{background:#3a2c4d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Fredoka,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:700;line-height:1.05;margin:0}
@@ -186,7 +188,7 @@ textarea{font:inherit;font-size:14px;width:100%;min-height:90px;border:2px solid
   <div class="wrap">
     <div class="top">
       <div><small id="hDate">Aujourd'hui</small><h1 id="hello">Bonjour</h1></div>
-      <button class="gear" id="openSet" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <div class="hbtns"><button class="gear moon" id="night" aria-label="Mode nuit" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="gear" id="openSet" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     </div>
     <div class="quote" id="hQuote"></div>
     <div class="sync" id="sync"></div>
@@ -321,6 +323,7 @@ textarea{font:inherit;font-size:14px;width:100%;min-height:90px;border:2px solid
 </div></div>
 
 <script src="lib.js"></script>
+<script>try{if(localStorage.getItem("daily-theme")==="night")document.documentElement.classList.add("night")}catch(e){}</script>
 <script>
 {
 const QUOTES=[
@@ -637,6 +640,10 @@ $("#importBtn").addEventListener("click",()=>{
   saveLocal();$("#importIn").value="";$("#ioMsg").textContent=n+" jour"+(n>1?"s":"")+" importé"+(n>1?"s":"")+" ✓";render();
 });
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+{const nb=$("#night"),tm=document.querySelector('meta[name="theme-color"]');
+ const sync=()=>{const on=document.documentElement.classList.contains("night");nb.setAttribute("aria-pressed",on);nb.setAttribute("aria-label",on?"Mode clair":"Mode nuit");if(tm)tm.content=on?"#1b1326":"#fff7f0"};
+ nb.addEventListener("click",()=>{const on=document.documentElement.classList.toggle("night");try{localStorage.setItem("daily-theme",on?"night":"day")}catch(e){}sync()});sync();}
 
 render();
 }
