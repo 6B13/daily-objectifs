@@ -15,12 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff7f0,#1b1326);--card:light-dark(#ffffff,#2a1f38);--line:light-dark(#f0e6dc,#3a2d4a);
---ink:light-dark(#2d1e3a,#f7efff);--mute:light-dark(#7a6a86,#bcaccc);
---hot:light-dark(#2d1e3a,#c9b6ff);--hotink:light-dark(#fff,#2d1e3a);
---yel:#ffd166;--pea:#ffb4a2;--min:#a8e6cf;--lil:#c9b6ff;--deep:#2d1e3a;--ok:light-dark(#2d1e3a,#a8e6cf)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#fff7f0;--card:#ffffff;--line:#f0e6dc;
+--ink:#2d1e3a;--mute:#7a6a86;
+--hot:#2d1e3a;--hotink:#fff;
+--yel:#ffd166;--pea:#ffb4a2;--min:#a8e6cf;--lil:#c9b6ff;--deep:#2d1e3a;--ok:#2d1e3a}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Fredoka,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:700;line-height:1.05;margin:0}
