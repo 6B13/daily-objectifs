@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "tsc -p . && esbuild src/lib.ts --bundle --minify --format=iife --target=safari15 --outfile=public/lib.js"
+    "build": "tsc -p . && esbuild src/lib.ts --bundle --minify --format=iife --target=safari15 --outfile=docs/lib.js"
   },
   "keywords": [],
   "author": "",
