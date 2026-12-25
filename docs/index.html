@@ -190,8 +190,8 @@ header h1{font-weight:600;font-size:36px;letter-spacing:-.02em}
 .hero .mac{gap:11px}.hero .mac .l{font-size:14px}.hero .mac .l b{font-weight:600}.hero .mac small{font-weight:400;color:var(--mute);font-size:12px}
 .hero .bar{height:6px;background:var(--track)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.duo .tile{border-radius:22px;padding:12px 14px;display:grid;color:var(--ink)}
-.duo .tile span{font-size:13px;color:var(--mute)}.duo .tile b{font:600 28px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+#home .tile{border-radius:22px;padding:12px 14px;display:grid;color:var(--ink)}
+#home .tile span{font-size:13px;color:var(--mute)}#home .tile b{font:600 28px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em}
 .chips{display:none}
 .item,.goal,.empty,.res,.calc{border-radius:20px}
 .goal input{background:var(--track)}.goal input:checked{background:var(--ok)}
@@ -283,6 +283,23 @@ nav button{font-size:11px}
 .dsub{margin-top:6px;font-size:14px;min-height:40px}
 .gf{display:grid;gap:8px;border-radius:22px;padding:12px}.gf .row>*{flex:1;min-width:0}.gf label{font-size:13px;color:var(--mute);display:grid;gap:4px}
 nav button{font-size:10px}nav button svg{width:22px;height:22px}
+
+#home{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-top:10px}#home.rev{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#home>*{grid-column:1/-1;margin:0}#home>.pair{grid-column:auto}#home>[hidden]{display:none}
+#home .tile{border-radius:22px;padding:12px 14px;display:grid;color:var(--ink)}
+#home [data-hb="goals"] h2{margin-top:14px}
+.protip{border-radius:22px;padding:12px 14px;display:grid;gap:8px}.protip .pt{display:grid}.protip .pt small,.protip .ps small{color:var(--mute);font-size:13px}
+.protip .ps{display:flex;align-items:center;gap:10px}.protip .ps span{flex:1;font-size:15px}.protip .ps .btn2{min-height:36px;width:40px;padding:0}
+.bk{border-radius:22px;padding:12px 14px;margin-top:10px;display:grid;gap:10px}.bk>div:first-child{display:grid}.bk small{color:var(--mute);font-size:13px}.bk .row>*{flex:1}
+.paste{border-radius:20px;padding:10px 14px;margin-top:12px}.paste summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0}.paste[open]{display:grid;gap:8px}
+.paste textarea{font:inherit;font-size:14px;min-height:90px;border-radius:14px;padding:10px;width:100%}
+.btn2.wide{width:100%;margin-bottom:10px;font-size:14px}
+.item .x.cp{font-size:18px}
+.goal.hab{flex-wrap:wrap}.dw{display:flex;gap:4px;width:100%;margin-top:6px}.dw button{flex:1;min-height:32px;border-radius:10px;font:inherit;font-size:13px;border:1px solid var(--glassb);background:transparent;color:var(--mute)}
+.dw button[aria-pressed="true"]{background:linear-gradient(135deg,#c9b6ff,#a6ecd2);color:#1b1530;border-color:transparent}
+.hrow label{display:flex;align-items:center;gap:10px;flex:1}.hrow.off span{color:var(--mute)}.hrow .x[disabled]{opacity:.3}
+.filebtn{display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:999px;min-height:48px;font-weight:600;font-size:15px;border:1px solid var(--glassb);background:var(--card)}
+#home .tile.avg b span{font:inherit;color:inherit;letter-spacing:inherit}
 </style>
 </head>
 <body>
@@ -311,22 +328,28 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
   <div class="days" id="days"><button id="prevD" aria-label="Semaine précédente">‹</button><div class="strip" id="strip"></div><button id="nextD" aria-label="Semaine suivante">›</button><button class="cal" id="openCal" aria-label="Ouvrir le calendrier"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div>
   <button class="back" id="backToday" hidden>Revenir à aujourd'hui</button>
   <section id="v-today">
-    <div class="glass hero">
+    <div id="bkBanner" class="glass bk" hidden></div>
+    <div id="home">
+    <div class="glass hero" data-hb="ring">
       <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a4ff"/><stop offset="1" stop-color="#7fe3c4"/></linearGradient></defs><circle cx="60" cy="60" r="50" fill="none" stroke="var(--track)" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 60 60)"/></svg>
       <div class="rn"><b id="kcal">0</b><span id="kcalT">/ 2 200 kcal</span></div>
       <div class="mac" id="macs"></div>
     </div>
-    <div class="duo duo2"><button type="button" class="glass tile avg" id="avgTile"><span>Moyenne générale</span><b><span id="avgH">–</span><small>/20</small></b><span id="avgSub">Ajoute tes notes dans Cours</span></button><div class="glass tile"><span>Objectifs</span><b id="gMini">0/0</b><span id="gSub">aujourd'hui</span></div></div>
+    <button type="button" class="glass tile avg" id="avgTile" data-hb="avg"><span>Moyenne générale</span><b><span id="avgH">–</span><small>/20</small></b><span id="avgSub">Ajoute tes notes dans Cours</span></button><div class="glass tile" data-hb="gcount"><span>Objectifs</span><b id="gMini">0/0</b><span id="gSub">aujourd'hui</span></div>
     <div class="chips" id="chips"></div>
-    <div class="quick4">
+    <div class="quick4" data-hb="quick">
       <label class="glass qk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>Photo<input type="file" accept="image/*" capture="environment" id="camH"></label>
       <button class="glass qk" id="qkScan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>Code-barres</button>
       <button class="glass qk" id="qkText" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Décrire</button>
       <button class="glass qk" id="qkFav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favori</button>
     </div>
+    <div class="glass protip" id="protip" data-hb="protip" hidden></div>
+    <div data-hb="goals">
     <h2>Objectifs du jour</h2>
     <div class="list" id="goalsMini"></div>
     <form class="row addg" id="addGoalH"><input id="goalInH" placeholder="Ajouter un objectif" autocomplete="off"><button class="btn" aria-label="Ajouter l'objectif">+</button></form>
+    </div>
+    </div>
   </section>
 
   <section id="v-cal" hidden>
@@ -359,8 +382,17 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
       <input id="desc" placeholder="Ex : 2 œufs, 1 avocat, pain complet" autocomplete="off">
       <button class="btn" id="analyze">Analyser</button>
     </div>
-        <div id="result"></div>
+        <details class="glass paste" id="pasteBox"><summary>Coller une analyse faite dans Claude</summary>
+      <p class="note">1. Copie la consigne. 2. Dans le chat Claude, colle-la avec ta photo ou ta description. 3. Copie sa réponse et colle-la ici.</p>
+      <button class="btn2" type="button" id="copyPrompt" style="width:100%">Copier la consigne</button>
+      <textarea id="pasteIn" placeholder="Colle ici la réponse de Claude"></textarea>
+      <button class="btn" type="button" id="pasteGo" style="width:100%">Remplir l'aliment</button>
+      <p class="note" id="pasteMsg"></p>
+    </details>
+    <div id="result"></div>
     <h2 id="jTitle">Aliments du jour</h2>
+    <button class="btn2 wide" type="button" id="copyDay" hidden>Recopier toute cette journée vers aujourd'hui</button>
+    <button class="btn2 wide" type="button" id="seeYday" hidden>Reprendre un aliment d'hier</button>
     <div class="list" id="journal"></div>
     <h2 id="favT">Favoris rapides</h2>
     <div class="list" id="quick"></div>
@@ -471,12 +503,17 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
   <h3 style="margin-top:18px;font-size:17px">Analyse des photos par Claude</h3>
   <label class="note" style="display:grid;gap:4px">Clé API Anthropic<input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
   <p class="note">Elle reste sur ce téléphone et n'est envoyée qu'à Anthropic pour analyser tes repas. Crée-la sur <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> (compte séparé de claude.ai, facturé à l'usage). Sans clé, tu peux toujours saisir à la main ou scanner un code-barres.</p>
-  <h3 style="margin-top:18px;font-size:17px">Objectifs chaque jour</h3>
+  <h3 style="margin-top:18px;font-size:17px">Écran d'accueil</h3>
+  <p class="note">Choisis ce qui s'affiche et dans quel ordre. C'est appliqué tout de suite.</p>
+  <div class="list" id="homeList" style="margin-top:8px"></div>
+  <h3 style="margin-top:18px;font-size:17px">Objectifs récurrents</h3>
+  <p class="note">Par défaut, ils reviennent chaque jour. Touche des jours pour les limiter à ces jours-là.</p>
   <div class="list" id="habits" style="margin-top:10px"></div>
   <form class="row" id="addHabit" style="margin-top:10px"><input id="habitIn" placeholder="Ex : Boire 2 L d'eau" autocomplete="off"><button class="btn">Ajouter</button></form>
   <button class="btn" id="saveSet" style="width:100%;margin-top:20px">Enregistrer</button>
   <h3 style="margin-top:24px;font-size:17px">Sauvegarde</h3>
   <p class="note">Tes données sont gardées sur ce téléphone. Copie-les de temps en temps (dans une note par exemple) pour les garder en sécurité, ou colle celles de l'ancienne version dans Claude.</p>
+  <div class="row" style="margin-top:8px"><button class="btn" id="saveFile" type="button" style="flex:1">Sauvegarder</button><label class="btn2 filebtn" style="flex:1">Restaurer<input type="file" id="loadFile" accept="application/json,.json" hidden></label></div>
   <div class="row" style="margin-top:8px"><button class="btn2" id="exportBtn" type="button" style="flex:1">Copier mes données</button></div>
   <textarea id="importIn" placeholder="Colle ici des données copiées" style="margin-top:8px"></textarea>
   <button class="btn2" id="importBtn" type="button" style="width:100%;margin-top:8px">Importer</button>
@@ -550,7 +587,8 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 const totals=d=>d.foods.reduce((a,f)=>(a.kcal+=f.kcal,a.p+=f.p,a.c+=f.c,a.f+=f.f,a),{kcal:0,p:0,c:0,f:0});
 const goalsOf=d=>{
   const done=d.done||{},ex=d.extras||[];
-  const L=S.settings.habits.map(h=>{const subs=(h.subs||[]).map(x=>({id:x.id,t:x.t,done:!!done[x.id]}));return{id:h.id,t:h.t,daily:true,subs,done:!!done[h.id]||(subs.length>0&&subs.every(x=>x.done))}})
+  const wd=parse(d.date).getDay();
+  const L=S.settings.habits.filter(h=>!(h.days&&h.days.length)||h.days.includes(wd)).map(h=>{const subs=(h.subs||[]).map(x=>({id:x.id,t:x.t,done:!!done[x.id]}));return{id:h.id,t:h.t,daily:true,days:h.days&&h.days.length?h.days:null,subs,done:!!done[h.id]||(subs.length>0&&subs.every(x=>x.done))}})
    .concat(ex.map(x=>{const subs=(x.subs||[]).map(y=>({id:y.id,t:y.t,done:!!y.done}));return{id:x.id,t:x.t,daily:false,subs,done:!!x.done||(subs.length>0&&subs.every(y=>y.done))}}));
   const pr=S.settings.prio||[],ix=id=>{const i=pr.indexOf(id);return i<0?1e6:i};
   return L.map((g,i)=>[g,i]).sort((a,b)=>(ix(a[0].id)-ix(b[0].id))||(a[1]-b[1])).map(x=>x[0]);
@@ -566,7 +604,7 @@ function macroRows(t,T,suffix){
 }
 function goalRow(g,full){
   const id=esc(g.id),n=g.subs.length,dn=g.subs.filter(x=>x.done).length;
-  return `<div class="gwrap${full?" full":""}"><div class="goal${g.done?" done":""}"><label><input type="checkbox" data-g="${id}" ${g.done?"checked":""}><span>${esc(g.t)}</span></label>${n?`<span class="tag">${dn}/${n}</span>`:""}${g.daily?(full?'<span class="tag" title="Chaque jour" aria-label="Chaque jour">↻</span>':'<span class="tag">chaque jour</span>'):""}${full?`<span class="acts"><button class="x" data-up="${id}" aria-label="Monter">▲</button><button class="x" data-down="${id}" aria-label="Descendre">▼</button><button class="x" data-addsub="${id}" aria-label="Ajouter un sous-objectif">+</button>${g.daily?"":`<button class="x" data-dg="${id}" aria-label="Supprimer">×</button>`}</span>`:""}</div>
+  return `<div class="gwrap${full?" full":""}"><div class="goal${g.done?" done":""}"><label><input type="checkbox" data-g="${id}" ${g.done?"checked":""}><span>${esc(g.t)}</span></label>${n?`<span class="tag">${dn}/${n}</span>`:""}${g.daily?(g.days?`<span class="tag">${daysLbl(g.days)}</span>`:full?'<span class="tag" title="Chaque jour" aria-label="Chaque jour">↻</span>':'<span class="tag">chaque jour</span>'):""}${full?`<span class="acts"><button class="x" data-up="${id}" aria-label="Monter">▲</button><button class="x" data-down="${id}" aria-label="Descendre">▼</button><button class="x" data-addsub="${id}" aria-label="Ajouter un sous-objectif">+</button>${g.daily?"":`<button class="x" data-dg="${id}" aria-label="Supprimer">×</button>`}</span>`:""}</div>
   ${n?`<div class="subs">${g.subs.map(x=>`<div class="goal sub${x.done?" done":""}"><label><input type="checkbox" data-gs="${id}" data-s="${esc(x.id)}" ${x.done?"checked":""}><span>${esc(x.t)}</span></label>${full?`<button class="x" data-ds="${id}" data-s="${esc(x.id)}" aria-label="Supprimer">×</button>`:""}</div>`).join("")}</div>`:""}
   ${full?`<form class="row subf" data-subf="${id}" hidden><input placeholder="Sous-objectif" autocomplete="off"><button class="btn">Ajouter</button></form>`:""}</div>`;
 }
@@ -593,6 +631,7 @@ function render(){
     $("#chips").innerHTML=`<span class="chip"><b>${d.foods.length}</b> aliment${d.foods.length>1?"s":""}</span>${avg?`<span class="chip">Note moyenne <b>${avg}</b></span>`:""}`;
     const gs=goalsOf(d),dn=gs.filter(g=>g.done).length;
     $("#gMini").textContent=dn+"/"+gs.length;$("#gSub").textContent=gs.length&&dn===gs.length?"tout est fait !":"aujourd'hui";
+    renderProtip(d,t,T,isT);
     $("#goalsMini").innerHTML=gs.length?gs.map(g=>goalRow(g,false)).join(""):'<div class="empty">Aucun objectif pour l\'instant : ajoute-en un ci-dessous.</div>';
   }
   if(view==="goals"){
@@ -602,7 +641,8 @@ function render(){
   }
   if(view==="add"){
     $("#jTitle").textContent=(isT?"Aliments du jour":"Aliments de ce jour")+(d.foods.length?" · "+fmt(t.kcal)+" kcal":"");
-    $("#journal").innerHTML=d.foods.length?d.foods.slice().sort((a,b)=>(a.meal-b.meal)||(a.ts-b.ts)).map(f=>`<div class="item ed" data-ef="${esc(f.id)}"><span class="sc s${SCORES.includes(f.score)?f.score:"-"}">${SCORES.includes(f.score)?f.score:"?"}</span><div class="t"><div>${esc(f.name)}</div><small>P ${fmt(f.p)} g · G ${fmt(f.c)} g · L ${fmt(f.f)} g</small></div><span class="k">${fmt(f.kcal)}</span><button class="x" data-df="${esc(f.id)}" aria-label="Supprimer">×</button></div>`).join(""):'<div class="empty">Rien de noté pour l\'instant.</div>';
+    $("#journal").innerHTML=d.foods.length?d.foods.slice().sort((a,b)=>(a.meal-b.meal)||(a.ts-b.ts)).map(f=>`<div class="item ed" data-ef="${esc(f.id)}"><span class="sc s${SCORES.includes(f.score)?f.score:"-"}">${SCORES.includes(f.score)?f.score:"?"}</span><div class="t"><div>${esc(f.name)}</div><small>P ${fmt(f.p)} g · G ${fmt(f.c)} g · L ${fmt(f.f)} g</small></div><span class="k">${fmt(f.kcal)}</span>${isT?"":`<button class="x cp" data-cp="${esc(f.id)}" aria-label="Recopier vers aujourd'hui" title="Recopier vers aujourd'hui">↪</button>`}<button class="x" data-df="${esc(f.id)}" aria-label="Supprimer">×</button></div>`).join(""):'<div class="empty">Rien de noté pour l\'instant.</div>';
+    $("#copyDay").hidden=isT||!d.foods.length;$("#seeYday").hidden=!isT;
     $("#quick").innerHTML=QUICK.map((q,i)=>`<div class="item"><span class="sc s${q.score}">${q.score}</span><div class="t"><div>${esc(q.name)}</div><small>P ${q.p} g · G ${q.c} g · L ${q.f} g</small></div><span class="k">${q.kcal}</span><button class="btn2" data-q="${i}" aria-label="Ajouter ${esc(q.name)}">+</button></div>`).join("");
   }
   if(view==="stats")renderStats();
@@ -682,6 +722,89 @@ $("#evForm").addEventListener("submit",e=>{e.preventDefault();const t=$("#evT").
   $("#evT").value="";$("#evP").value="";$("#evW").checked=false;persist("settings");render()});
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-dev]");if(!b)return;const ev=EV().find(x=>x.id===b.dataset.dev);
   if(ev&&ev.weekly&&ev.date!==sel){(ev.skip=ev.skip||[]).push(sel)}else S.settings.events=EV().filter(x=>x.id!==b.dataset.dev);persist("settings");render()});
+
+/* ---------- accueil personnalisable ---------- */
+const HB=[["ring","Anneau calories et macros"],["avg","Moyenne générale"],["gcount","Compteur d'objectifs"],["quick","Raccourcis"],["protip","Alerte protéines (le soir)"],["goals","Objectifs du jour"]];
+function homeCfg(){let h=Array.isArray(S.settings.home)?S.settings.home.filter(x=>x&&HB.some(b=>b[0]===x.k)):[];for(const [k] of HB)if(!h.some(x=>x.k===k))h.push({k,on:true});return h}
+function applyHome(){
+  const box=$("#home"),cfg=homeCfg();
+  for(const c of cfg){const el=box.querySelector(`[data-hb="${c.k}"]`);el.classList.remove("pair");el.dataset.off=c.on?"":"1";box.appendChild(el);if(c.k!=="protip")el.hidden=!c.on}
+  const vis=cfg.filter(c=>c.on&&c.k!=="protip").map(c=>c.k);box.classList.remove("rev");
+  for(let i=0;i<vis.length-1;i++){const a=vis[i],b=vis[i+1];if((a==="avg"&&b==="gcount")||(a==="gcount"&&b==="avg")){box.querySelector('[data-hb="avg"]').classList.add("pair");box.querySelector('[data-hb="gcount"]').classList.add("pair");if(a==="gcount")box.classList.add("rev");break}}
+}
+function renderHomeList(){const cfg=homeCfg(),lb=k=>HB.find(b=>b[0]===k)[1];
+  $("#homeList").innerHTML=cfg.map((c,i)=>`<div class="goal hrow${c.on?"":" off"}"><label><input type="checkbox" data-hon="${c.k}" ${c.on?"checked":""}><span>${lb(c.k)}</span></label><span class="acts"><button class="x" type="button" data-hup="${i}" aria-label="Monter" ${i?"":"disabled"}>▲</button><button class="x" type="button" data-hdn="${i}" aria-label="Descendre" ${i<cfg.length-1?"":"disabled"}>▼</button></span></div>`).join("")}
+$("#homeList").addEventListener("change",e=>{const k=e.target.dataset.hon;if(!k)return;const cfg=homeCfg();cfg.find(c=>c.k===k).on=e.target.checked;S.settings.home=cfg;persist("settings");applyHome();renderHomeList();render()});
+$("#homeList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const cfg=homeCfg();let i=b.dataset.hup!=null?+b.dataset.hup:b.dataset.hdn!=null?+b.dataset.hdn:-1;if(i<0)return;
+  const j=b.dataset.hup!=null?i-1:i+1;if(j<0||j>=cfg.length)return;[cfg[i],cfg[j]]=[cfg[j],cfg[i]];S.settings.home=cfg;persist("settings");applyHome();renderHomeList()});
+$("#openSet").addEventListener("click",renderHomeList);
+
+/* ---------- jours des objectifs ---------- */
+const WD=[[1,"L"],[2,"M"],[3,"M"],[4,"J"],[5,"V"],[6,"S"],[0,"D"]];
+const WDL=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const daysLbl=ds=>ds.length>=7?"chaque jour":WD.filter(([n])=>ds.includes(n)).map(([n])=>WDL[n].slice(0,3)).join(" ");
+$("#habits").addEventListener("click",e=>{const b=e.target.closest("button[data-hd]");if(!b)return;const h=S.settings.habits.find(x=>x.id===b.dataset.hd);if(!h)return;
+  const n=+b.dataset.wd;let ds=(h.days||[]).slice();ds=ds.includes(n)?ds.filter(x=>x!==n):ds.concat(n);h.days=ds.length>=7?[]:ds;renderHabits()});
+
+/* ---------- alerte protéines ---------- */
+let proSug=[];
+function renderProtip(d,t,T,isT){
+  const el=$("#protip"),miss=T.p-t.p;
+  const show_=isT&&!el.dataset.off&&new Date().getHours()>=17&&miss>=15;
+  el.hidden=!show_;if(!show_)return;
+  const seen=new Map();
+  for(const q of QUICK)seen.set(q.name,q);
+  const ks=Object.keys(S.days).sort().slice(-21);for(const k of ks)for(const f of S.days[k].foods||[])if(!seen.has(f.name))seen.set(f.name,f);
+  proSug=[...seen.values()].filter(f=>f.p>=8&&f.kcal>0).sort((a,b)=>(b.p/b.kcal)-(a.p/a.kcal)).slice(0,3);
+  el.innerHTML=`<div class="pt"><b>Il te manque ${fmt(miss)} g de protéines</b><small>Quelques idées pour finir la journée :</small></div>`+proSug.map((f,i)=>`<div class="ps"><span>${esc(f.name)}</span><small>${fmt(f.p)} g · ${fmt(f.kcal)} kcal</small><button class="btn2" type="button" data-pq="${i}" aria-label="Ajouter ${esc(f.name)}">+</button></div>`).join("");
+}
+$("#protip").addEventListener("click",e=>{const b=e.target.closest("button[data-pq]");if(!b)return;const f=proSug[+b.dataset.pq];if(!f)return;
+  const sv=sel;sel=today();addFood({name:f.name,kcal:f.kcal,p:f.p,c:f.c,f:f.f,score:f.score,meal:mealNow()});sel=sv;render()});
+
+/* ---------- recopier vers aujourd'hui ---------- */
+function copyToToday(list){const tk=today();if(sel===tk)return;const td=day(tk);for(const f of list)td.foods.push(Object.assign({},f,{id:uid(),ts:Date.now(),meal:f.meal}));persist(tk)}
+$("#journal").addEventListener("click",e=>{const b=e.target.closest("button[data-cp]");if(!b)return;e.stopPropagation();const f=day().foods.find(x=>x.id===b.dataset.cp);if(!f)return;copyToToday([f]);b.textContent="✓";b.disabled=true},true);
+$("#copyDay").addEventListener("click",()=>{const d=day();copyToToday(d.foods);$("#copyDay").textContent="Recopié vers aujourd'hui ✓";setTimeout(()=>{$("#copyDay").textContent="Recopier toute cette journée vers aujourd'hui"},1800)});
+$("#seeYday").addEventListener("click",()=>{const y=new Date();y.setDate(y.getDate()-1);sel=key(y);render()});
+
+/* ---------- coller depuis Claude ---------- */
+const PASTE_PROMPT=`Tu es nutritionniste. Analyse le repas que je t'envoie (photo ou description). Estime les valeurs pour la portion visible ou décrite. Si un tableau nutritionnel est lisible, utilise-le. Donne une note de qualité de A (excellent) à E (à limiter), comme un Nutri-Score.
+Réponds uniquement avec ce JSON, sans rien autour :
+{"name":"nom court","portion":"portion estimée","kcal":0,"protein":0,"carbs":0,"fat":0,"score":"A","verdict":"une phrase avec un conseil"}
+Voici le repas :`;
+function parsePaste(txt){
+  const m=txt.match(/\{[\s\S]*\}/);if(m){try{const o=JSON.parse(m[0]);if(o&&typeof o==="object")return o}catch(e){}}
+  const g=re=>{const x=txt.match(re);return x?parseFloat(x[1].replace(",",".")):0};
+  const o={kcal:g(/(\d+(?:[.,]\d+)?)\s*k?cal/i)||g(/calories?\D{0,12}(\d+(?:[.,]\d+)?)/i),protein:g(/prot[ée]ines?\D{0,12}(\d+(?:[.,]\d+)?)/i),carbs:g(/glucides?\D{0,12}(\d+(?:[.,]\d+)?)/i),fat:g(/lipides?\D{0,12}(\d+(?:[.,]\d+)?)/i)};
+  const sc=txt.match(/note\D{0,15}\b([A-E])\b/);if(sc)o.score=sc[1];
+  return o.kcal||o.protein?o:null;
+}
+$("#copyPrompt").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(PASTE_PROMPT);$("#pasteMsg").textContent="Consigne copiée ✓ Colle-la dans Claude avec ta photo."}catch(e){$("#pasteIn").value=PASTE_PROMPT;$("#pasteIn").select();$("#pasteMsg").textContent="Copie automatique impossible : la consigne est sélectionnée, copie-la."}});
+$("#pasteGo").addEventListener("click",()=>{const v=$("#pasteIn").value.trim();if(!v||v===PASTE_PROMPT)return $("#pasteIn").focus();const o=parsePaste(v);
+  if(!o){$("#pasteMsg").textContent="Je n'ai pas trouvé de valeurs dans ce texte. Vérifie que tu as copié toute la réponse.";return}
+  $("#pasteMsg").textContent="";$("#pasteIn").value="";$("#pasteBox").open=false;resultForm({name:o.name||"Aliment",portion:o.portion||"",kcal:o.kcal,protein:o.protein,carbs:o.carbs,fat:o.fat,score:String(o.score||"").toUpperCase()},String(o.verdict||""));
+  $("#result").scrollIntoView({behavior:"smooth",block:"start"})});
+
+/* ---------- rappel de sauvegarde ---------- */
+const BK="daily-backup-at",BKS="daily-backup-snooze";
+const lsGet=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}},lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+function markBackup(){lsSet(BK,Date.now());renderBk()}
+function renderBk(){const el=$("#bkBanner"),now=Date.now(),has=Object.values(S.days).some(d=>d.foods&&d.foods.length);
+  if(has&&!lsGet(BK))lsSet(BK,now);
+  const due=has&&now-lsGet(BK)>7*864e5&&now>lsGet(BKS);
+  el.hidden=!due;if(!due)return;
+  el.innerHTML=`<div><b>Pense à sauvegarder</b><small>Plus d'une semaine sans sauvegarde. Tes données ne sont que sur ce téléphone.</small></div><div class="row"><button class="btn" type="button" id="bkNow">Sauvegarder</button><button class="btn2" type="button" id="bkLater">Plus tard</button></div>`;
+  $("#bkNow").onclick=saveFile;$("#bkLater").onclick=()=>{lsSet(BKS,Date.now()+864e5);renderBk()};}
+async function saveFile(){
+  const name="daily-sauvegarde-"+today()+".json",blob=new Blob([JSON.stringify(S)],{type:"application/json"});
+  try{const file=new File([blob],name,{type:"application/json"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});markBackup();$("#ioMsg").textContent="Sauvegarde prête ✓ Choisis « Enregistrer dans Fichiers »."; return}
+  }catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();markBackup();$("#ioMsg").textContent="Fichier de sauvegarde téléchargé ✓";
+}
+$("#saveFile").addEventListener("click",saveFile);
+$("#loadFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;$("#importIn").value=await f.text();$("#importBtn").click()});
+$("#exportBtn").addEventListener("click",markBackup);
 
 /* ---------- notes et moyennes ---------- */
 const SCOL=["#c9b6ff","#a6ecd2","#ffbfd0","#ffdf9e","#b7c4ff","#ffc9a8","#d5f2a6"];
@@ -766,7 +889,7 @@ $("#calcGo").addEventListener("click",()=>{
 
 /* ---------- settings ---------- */
 let draftHabits=[];
-function renderHabits(){$("#habits").innerHTML=S.settings.habits.map(h=>`<div class="goal"><span style="flex:1">${esc(h.t)}</span><button class="x" data-dh="${esc(h.id)}" aria-label="Retirer">×</button></div>`).join("")||'<div class="empty">Aucun objectif récurrent.</div>'}
+function renderHabits(){$("#habits").innerHTML=S.settings.habits.map(h=>`<div class="goal hab"><span style="flex:1">${esc(h.t)}</span><button class="x" data-dh="${esc(h.id)}" aria-label="Retirer">×</button><div class="dw">${WD.map(([n,l])=>`<button type="button" data-hd="${esc(h.id)}" data-wd="${n}" aria-pressed="${!!(h.days&&h.days.includes(n))}" aria-label="${WDL[n]}">${l}</button>`).join("")}</div></div>`).join("")||'<div class="empty">Aucun objectif récurrent.</div>'}
 $("#openSet").addEventListener("click",()=>{const T=S.settings.targets;$("#tK").value=T.kcal;$("#tP").value=T.p;$("#tC").value=T.c;$("#tF").value=T.f;$("#tName").value=S.settings.name||"";const pr=S.settings.profile;if(pr){$("#cS").value=pr.sx;$("#cA").value=pr.a;$("#cW").value=pr.w;$("#cH").value=pr.h;$("#cL").value=String(pr.L);$("#cG").value=pr.g}$("#calcOut").hidden=true;draftHabits=structuredClone(S.settings.habits);renderHabits();$("#setSheet").hidden=false});
 $("#closeSet").addEventListener("click",()=>{S.settings.habits=draftHabits;$("#setSheet").hidden=true});
 $("#setSheet").addEventListener("click",e=>{if(e.target.id==="setSheet")$("#closeSet").click()});
@@ -859,7 +982,7 @@ $("#importBtn").addEventListener("click",()=>{
     const clean={date:k,foods:(d.foods||[]).filter(f=>f&&f.id).map(f=>({id:String(f.id),name:String(f.name||"Aliment").slice(0,80),kcal:num(f.kcal),p:num(f.p),c:num(f.c),f:num(f.f),score:SCORES.includes(f.score)?f.score:"",meal:[0,1,2,3].includes(f.meal)?f.meal:0,ts:num(f.ts)})),done:Object.fromEntries(Object.entries(d.done||{}).map(([a,b])=>[String(a),!!b])),extras:(d.extras||[]).filter(x=>x&&x.id).map(x=>({id:String(x.id),t:String(x.t||"").slice(0,80),done:!!x.done,subs:(x.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80),done:!!y.done}))}))};
     S.days[k]=S.days[k]?mergeDay(S.days[k],clean):clean;n++}
   if(o.settings&&o.settings.targets){const t=o.settings.targets;S.settings.targets={kcal:num(t.kcal)||2200,p:num(t.p)||140,c:num(t.c)||240,f:num(t.f)||70};
-    if(Array.isArray(o.settings.habits))S.settings.habits=o.settings.habits.filter(h=>h&&h.id).map(h=>({id:String(h.id),t:String(h.t||"").slice(0,80),subs:(h.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80)}))}));if(o.settings.grades&&Array.isArray(o.settings.grades.subjects))S.settings.grades=JSON.parse(JSON.stringify(o.settings.grades));if(Array.isArray(o.settings.events))S.settings.events=JSON.parse(JSON.stringify(o.settings.events));if(Array.isArray(o.settings.prio))S.settings.prio=o.settings.prio.map(String).slice(0,400);
+    if(Array.isArray(o.settings.habits))S.settings.habits=o.settings.habits.filter(h=>h&&h.id).map(h=>({id:String(h.id),t:String(h.t||"").slice(0,80),subs:(h.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80)})),days:Array.isArray(h.days)?h.days.filter(n=>Number.isInteger(n)&&n>=0&&n<7):[]}));if(Array.isArray(o.settings.home))S.settings.home=o.settings.home.filter(x=>x&&typeof x.k==="string").map(x=>({k:x.k,on:!!x.on}));if(o.settings.grades&&Array.isArray(o.settings.grades.subjects))S.settings.grades=JSON.parse(JSON.stringify(o.settings.grades));if(Array.isArray(o.settings.events))S.settings.events=JSON.parse(JSON.stringify(o.settings.events));if(Array.isArray(o.settings.prio))S.settings.prio=o.settings.prio.map(String).slice(0,400);
     if(typeof o.settings.name==="string")S.settings.name=o.settings.name.slice(0,30);
     if(o.settings.profile)S.settings.profile=o.settings.profile}
   saveLocal();$("#importIn").value="";$("#ioMsg").textContent=n+" jour"+(n>1?"s":"")+" importé"+(n>1?"s":"")+" ✓";render();
@@ -870,7 +993,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
  const sync=()=>{const on=document.documentElement.classList.contains("night");nb.setAttribute("aria-pressed",on);nb.setAttribute("aria-label",on?"Mode clair":"Mode nuit");if(tm)tm.content=on?"#120e1f":"#f5f1ff"};
  nb.addEventListener("click",()=>{const on=document.documentElement.classList.toggle("night");try{localStorage.setItem("daily-theme",on?"night":"day")}catch(e){}sync()});sync();}
 
-render();
+applyHome();renderBk();render();
 }
 </script>
 </body>
