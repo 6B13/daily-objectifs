@@ -1,0 +1,22 @@
+{
+  "name": "daily-objectifs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc -p . && esbuild src/lib.ts --bundle --minify --format=iife --target=safari15 --outfile=public/lib.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "html5-qrcode": "^2.3.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}
