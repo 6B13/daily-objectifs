@@ -84,7 +84,7 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .prog{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .prog .bar{flex:1;margin:0;height:12px}
 nav{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom) + 12px);z-index:5;pointer-events:none}
-nav .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:6px;background:var(--deep);border-radius:28px;max-width:600px;pointer-events:auto;box-shadow:0 10px 30px rgba(45,30,58,.25)}
+nav .wrap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:6px;background:var(--deep);border-radius:28px;max-width:600px;pointer-events:auto;box-shadow:0 10px 30px rgba(45,30,58,.25)}
 nav button{display:grid;place-items:center;gap:2px;font-size:12px;color:#cbbfd8;min-height:56px;padding:4px 0;border-radius:22px}
 nav button svg{width:24px;height:24px}
 nav button[aria-current=page]{color:var(--deep);background:var(--lil);font-weight:600}
@@ -290,7 +290,7 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
 #home [data-hb="goals"] h2{margin-top:14px}
 .protip{border-radius:22px;padding:12px 14px;display:grid;gap:8px}.protip .pt{display:grid}.protip .pt small,.protip .ps small{color:var(--mute);font-size:13px}
 .protip .ps{display:flex;align-items:center;gap:10px}.protip .ps span{flex:1;font-size:15px}.protip .ps .btn2{min-height:36px;width:40px;padding:0}
-.bk{border-radius:22px;padding:12px 14px;margin-top:10px;display:grid;gap:10px}.bk>div:first-child{display:grid}.bk small{color:var(--mute);font-size:13px}.bk .row>*{flex:1}
+.bk[hidden]{display:none}.bk{border-radius:22px;padding:12px 14px;margin-top:10px;display:grid;gap:10px}.bk>div:first-child{display:grid}.bk small{color:var(--mute);font-size:13px}.bk .row>*{flex:1}
 .paste{border-radius:20px;padding:10px 14px;margin-top:12px}.paste summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0}.paste[open]{display:grid;gap:8px}
 .paste textarea{font:inherit;font-size:14px;min-height:90px;border-radius:14px;padding:10px;width:100%}
 .btn2.wide{width:100%;margin-bottom:10px;font-size:14px}
@@ -304,6 +304,15 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
 #addGoal{flex-wrap:wrap}#addGoal #goalIn{flex:1}.due{width:100%;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}.due input{flex:1;min-height:42px}
 .dl{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}.dl.late{color:#d0386a;font-weight:600}.dl.now{color:#b07a00;font-weight:600}html.night .dl.now{color:#ffd46b}html.night .dl.late{color:#ff8fae}
 nav a.navlink{display:grid;place-items:center;gap:2px;color:var(--mute);min-height:56px;padding:4px 0;border-radius:22px;text-decoration:none;font-size:10px}nav a.navlink svg{width:22px;height:22px}
+
+.acc{border-radius:20px;padding:10px 12px;display:grid;gap:6px}.acc .ah{display:flex;align-items:center;gap:8px}.acc .ah b{flex:1;font-size:17px}
+.tag.full{background:#ffd3dc;color:#8a1c3a}.x.arm{font-size:12px;width:auto;padding:0 10px;color:#d0386a}
+.bld{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--glassb)}.bld .t{flex:1;display:grid;min-width:0}.bld .t small{color:var(--mute);font-size:12.5px}
+.bld .cd,.cocnext .cd{font:600 16px 'Space Grotesk',sans-serif;white-space:nowrap}.bld.done .cd{color:#1f9d6b}.bld.done .t small{color:#1f9d6b;font-weight:600}
+.cocnext{display:flex;align-items:center;gap:12px;border-radius:22px;padding:12px 14px;text-align:left;font:inherit;color:var(--ink);width:100%}
+.cocnext .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(135deg,#ffdf9e,#ffbfd0);color:#5a3a00;border-radius:10px;padding:4px 8px}
+.cocnext .m{flex:1;display:grid;min-width:0}.cocnext .m small{color:var(--mute);font-size:12.5px}.cocnext .m b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav button,nav a.navlink{font-size:9.5px!important;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -348,6 +357,7 @@ nav a.navlink{display:grid;place-items:center;gap:2px;color:var(--mute);min-heig
       <button class="glass qk" id="qkFav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favori</button>
     </div>
     <div class="glass protip" id="protip" data-hb="protip" hidden></div>
+    <button type="button" class="glass cocnext" id="cocNext" data-hb="coc" hidden></button>
     <div data-hb="goals">
     <h2>Objectifs du jour</h2>
     <div class="list" id="goalsMini"></div>
@@ -435,6 +445,24 @@ nav a.navlink{display:grid;place-items:center;gap:2px;color:var(--mute);min-heig
     </form>
   </section>
 
+  <section id="v-coc" hidden>
+    <h2>Constructions</h2>
+    <div class="list" id="cocAcc"></div>
+    <h2>Lancer une construction</h2>
+    <form class="glass gf" id="bForm">
+      <select id="bAcc" aria-label="Compte"></select>
+      <input id="bName" placeholder="Ex : Hôtel de ville niveau 13" autocomplete="off">
+      <div class="row"><label>Jours<input type="number" inputmode="numeric" min="0" id="bD" placeholder="0"></label><label>Heures<input type="number" inputmode="numeric" min="0" id="bH" placeholder="0"></label><label>Minutes<input type="number" inputmode="numeric" min="0" id="bM" placeholder="0"></label></div>
+      <p class="note" id="bEnd" style="margin:0">Entre le temps restant affiché dans le jeu.</p>
+      <button class="btn">Lancer</button>
+    </form>
+    <h2>Ajouter un compte</h2>
+    <form class="glass gf" id="aForm">
+      <div class="row"><input id="aName" placeholder="Nom du compte, ex : Principal" autocomplete="off" style="flex:2"><label style="flex:1">Ouvriers<input type="number" inputmode="numeric" min="1" max="10" id="aB" value="5"></label></div>
+      <button class="btn">Ajouter le compte</button>
+    </form>
+  </section>
+
   <section id="v-stats" hidden>
     <h2>Ta semaine</h2>
     <div class="note" style="margin-top:-6px">Calories par jour, ligne pointillée = ton objectif. Point vert = tous les objectifs du jour cochés.</div>
@@ -451,6 +479,7 @@ nav a.navlink{display:grid;place-items:center;gap:2px;color:var(--mute);min-heig
   <button data-v="add" class="add"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Ajouter</button>
   <button data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Objectifs</button>
   <button data-v="cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg>Cours</button>
+  <button data-v="coc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18M5 21V10l3-2 3 2v11M13 21V6l3-3 3 3v15"/><path d="M8 13v2M16 9v2M16 14v2"/></svg>Clash</button>
   <button data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Bilan</button>
 </div></nav>
 
@@ -636,7 +665,7 @@ function render(){
     $("#chips").innerHTML=`<span class="chip"><b>${d.foods.length}</b> aliment${d.foods.length>1?"s":""}</span>${avg?`<span class="chip">Note moyenne <b>${avg}</b></span>`:""}`;
     const gs=goalsOf(d),dn=gs.filter(g=>g.done).length;
     $("#gMini").textContent=dn+"/"+gs.length;$("#gSub").textContent=gs.length&&dn===gs.length?"tout est fait !":"aujourd'hui";
-    renderProtip(d,t,T,isT);
+    renderProtip(d,t,T,isT);renderCocNext();
     $("#goalsMini").innerHTML=gs.length?gs.map(g=>goalRow(g,false)).join(""):'<div class="empty">Aucun objectif pour l\'instant : ajoute-en un ci-dessous.</div>';
   }
   if(view==="goals"){
@@ -653,6 +682,7 @@ function render(){
   if(view==="stats")renderStats();
   if(view==="cal")renderCal();
   if(view==="cours")renderCours();
+  if(view==="coc")renderCoc();
 }
 function renderStats(){
   const T=S.settings.targets,days=[];
@@ -736,12 +766,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-dev]
   if(ev&&ev.weekly&&ev.date!==sel){(ev.skip=ev.skip||[]).push(sel)}else S.settings.events=EV().filter(x=>x.id!==b.dataset.dev);persist("settings");render()});
 
 /* ---------- accueil personnalisable ---------- */
-const HB=[["ring","Anneau calories et macros"],["avg","Moyenne générale"],["gcount","Compteur d'objectifs"],["quick","Raccourcis"],["protip","Alerte protéines (le soir)"],["goals","Objectifs du jour"]];
+const HB=[["ring","Anneau calories et macros"],["avg","Moyenne générale"],["gcount","Compteur d'objectifs"],["quick","Raccourcis"],["protip","Alerte protéines (le soir)"],["coc","Prochaine construction Clash"],["goals","Objectifs du jour"]];
 function homeCfg(){let h=Array.isArray(S.settings.home)?S.settings.home.filter(x=>x&&HB.some(b=>b[0]===x.k)):[];for(const [k] of HB)if(!h.some(x=>x.k===k))h.push({k,on:true});return h}
 function applyHome(){
   const box=$("#home"),cfg=homeCfg();
-  for(const c of cfg){const el=box.querySelector(`[data-hb="${c.k}"]`);el.classList.remove("pair");el.dataset.off=c.on?"":"1";box.appendChild(el);if(c.k!=="protip")el.hidden=!c.on}
-  const vis=cfg.filter(c=>c.on&&c.k!=="protip").map(c=>c.k);box.classList.remove("rev");
+  for(const c of cfg){const el=box.querySelector(`[data-hb="${c.k}"]`);el.classList.remove("pair");el.dataset.off=c.on?"":"1";box.appendChild(el);if(c.k!=="protip"&&c.k!=="coc")el.hidden=!c.on}
+  const vis=cfg.filter(c=>c.on&&c.k!=="protip"&&c.k!=="coc").map(c=>c.k);box.classList.remove("rev");
   for(let i=0;i<vis.length-1;i++){const a=vis[i],b=vis[i+1];if((a==="avg"&&b==="gcount")||(a==="gcount"&&b==="avg")){box.querySelector('[data-hb="avg"]').classList.add("pair");box.querySelector('[data-hb="gcount"]').classList.add("pair");if(a==="gcount")box.classList.add("rev");break}}
 }
 function renderHomeList(){const cfg=homeCfg(),lb=k=>HB.find(b=>b[0]===k)[1];
@@ -817,6 +847,39 @@ async function saveFile(){
 $("#saveFile").addEventListener("click",saveFile);
 $("#loadFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;$("#importIn").value=await f.text();$("#importBtn").click()});
 $("#exportBtn").addEventListener("click",markBackup);
+
+/* ---------- Clash : comptes et constructions ---------- */
+const COC=()=>{const c=(S.settings.coc=S.settings.coc||{});c.accounts=c.accounts||[];c.builds=c.builds||[];return c};
+const dur=ms=>{if(ms<=0)return"terminé";const m=Math.ceil(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mn=m%60;return d?`${d} j ${h} h ${pad(mn)} min`:h?`${h} h ${pad(mn)} min`:`${mn} min`};
+const endLbl=t=>{const e=new Date(t),n=new Date(),tm=e.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});const dd=Math.round((new Date(e).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);
+  return dd===0?"aujourd'hui à "+tm:dd===1?"demain à "+tm:e.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric"})+" à "+tm};
+function renderCoc(){
+  const c=COC(),now=Date.now();
+  $("#cocAcc").innerHTML=c.accounts.length?c.accounts.map(a=>{const bs=c.builds.filter(b=>b.aid===a.id).sort((x,y)=>x.end-y.end),busy=bs.filter(b=>b.end>now).length;
+    return `<div class="glass acc"><div class="ah"><b>${esc(a.name)}</b><span class="tag${busy>=a.builders?" full":""}">${busy}/${a.builders} ouvriers occupés</span><button class="x" type="button" data-dacc="${esc(a.id)}" aria-label="Supprimer le compte">×</button></div>
+    ${bs.length?bs.map(b=>{const done=b.end<=now;return `<div class="bld${done?" done":""}"><div class="t"><span>${esc(b.t)}</span><small data-endl="${b.end}">${done?"Terminé":"Fin "+endLbl(b.end)}</small></div><b class="cd" data-end="${b.end}">${dur(b.end-now)}</b><button class="x" type="button" data-dbld="${esc(b.id)}" aria-label="${done?"Retirer":"Supprimer"}">${done?"✓":"×"}</button></div>`}).join(""):'<small class="note">Aucune construction en cours.</small>'}</div>`}).join(""):'<div class="empty">Ajoute d\'abord un compte en bas de la page.</div>';
+  const sel_=$("#bAcc"),v=sel_.value;sel_.innerHTML=c.accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("")||'<option value="">Aucun compte</option>';if(v)sel_.value=v;
+  bPreview();
+}
+function renderCocNext(){const el=$("#cocNext");const c=COC(),now=Date.now();const nx=c.builds.filter(b=>b.end>now).sort((x,y)=>x.end-y.end)[0],fin=c.builds.filter(b=>b.end<=now).length;
+  const on=!el.dataset.off&&(nx||fin);el.hidden=!on;if(!on)return;
+  const an=id=>(c.accounts.find(a=>a.id===id)||{}).name||"";
+  el.innerHTML=`<span class="k">Clash</span>${nx?`<span class="m"><b>${esc(nx.t)}</b><small>${esc(an(nx.aid))} · fin ${endLbl(nx.end)}</small></span><b class="cd" data-end="${nx.end}">${dur(nx.end-now)}</b>`:`<span class="m"><b>${fin} construction${fin>1?"s":""} terminée${fin>1?"s":""}</b><small>Touche pour les voir</small></span>`}`}
+$("#cocNext").addEventListener("click",()=>show("coc"));
+function bMs(){const g=id=>Math.max(0,parseInt($(id).value,10)||0);return((g("#bD")*24+g("#bH"))*60+g("#bM"))*6e4}
+function bPreview(){const ms=bMs();$("#bEnd").textContent=ms?"Fin prévue "+endLbl(Date.now()+ms)+".":"Entre le temps restant affiché dans le jeu."}
+for(const id of ["#bD","#bH","#bM"])$(id).addEventListener("input",bPreview);
+$("#aForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#aName").value.trim();if(!n)return $("#aName").focus();const b=Math.min(10,Math.max(1,parseInt($("#aB").value,10)||5));
+  COC().accounts.push({id:uid(),name:n.slice(0,30),builders:b});$("#aName").value="";persist("settings");renderCoc()});
+$("#bForm").addEventListener("submit",e=>{e.preventDefault();const aid=$("#bAcc").value,t=$("#bName").value.trim(),ms=bMs();
+  if(!aid)return $("#aName").focus();if(!t)return $("#bName").focus();if(!ms)return $("#bH").focus();
+  COC().builds.push({id:uid(),aid,t:t.slice(0,60),end:Date.now()+ms});$("#bName").value="";$("#bD").value="";$("#bH").value="";$("#bM").value="";persist("settings");renderCoc()});
+$("#cocAcc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=COC();
+  if(b.dataset.dbld){c.builds=c.builds.filter(x=>x.id!==b.dataset.dbld);persist("settings");renderCoc()}
+  if(b.dataset.dacc){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sûr ?";b.classList.add("arm");return}
+    c.accounts=c.accounts.filter(x=>x.id!==b.dataset.dacc);c.builds=c.builds.filter(x=>x.aid!==b.dataset.dacc);persist("settings");renderCoc()}});
+setInterval(()=>{const now=Date.now();let fin=false;for(const el of document.querySelectorAll("[data-end]")){const ms=+el.dataset.end-now;el.textContent=dur(ms);if(ms<=0&&!el.closest(".done"))fin=true}
+  if(fin){if(view==="coc")renderCoc();else if(view==="today")renderCocNext()}},15000);
 
 /* ---------- notes et moyennes ---------- */
 const SCOL=["#c9b6ff","#a6ecd2","#ffbfd0","#ffdf9e","#b7c4ff","#ffc9a8","#d5f2a6"];
@@ -994,7 +1057,7 @@ $("#importBtn").addEventListener("click",()=>{
     const clean={date:k,foods:(d.foods||[]).filter(f=>f&&f.id).map(f=>({id:String(f.id),name:String(f.name||"Aliment").slice(0,80),kcal:num(f.kcal),p:num(f.p),c:num(f.c),f:num(f.f),score:SCORES.includes(f.score)?f.score:"",meal:[0,1,2,3].includes(f.meal)?f.meal:0,ts:num(f.ts)})),done:Object.fromEntries(Object.entries(d.done||{}).map(([a,b])=>[String(a),!!b])),extras:(d.extras||[]).filter(x=>x&&x.id).map(x=>({id:String(x.id),t:String(x.t||"").slice(0,80),done:!!x.done,subs:(x.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80),done:!!y.done}))}))};
     S.days[k]=S.days[k]?mergeDay(S.days[k],clean):clean;n++}
   if(o.settings&&o.settings.targets){const t=o.settings.targets;S.settings.targets={kcal:num(t.kcal)||2200,p:num(t.p)||140,c:num(t.c)||240,f:num(t.f)||70};
-    if(Array.isArray(o.settings.habits))S.settings.habits=o.settings.habits.filter(h=>h&&h.id).map(h=>({id:String(h.id),t:String(h.t||"").slice(0,80),subs:(h.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80)})),days:Array.isArray(h.days)?h.days.filter(n=>Number.isInteger(n)&&n>=0&&n<7):[]}));if(Array.isArray(o.settings.tasks))S.settings.tasks=o.settings.tasks.filter(x=>x&&x.id&&/^\d{4}-\d{2}-\d{2}$/.test(x.due)&&/^\d{4}-\d{2}-\d{2}$/.test(x.created)).map(x=>({id:String(x.id),t:String(x.t||"").slice(0,80),due:x.due,created:x.created,done:!!x.done,doneAt:/^\d{4}-\d{2}-\d{2}$/.test(x.doneAt)?x.doneAt:null}));if(Array.isArray(o.settings.home))S.settings.home=o.settings.home.filter(x=>x&&typeof x.k==="string").map(x=>({k:x.k,on:!!x.on}));if(o.settings.grades&&Array.isArray(o.settings.grades.subjects))S.settings.grades=JSON.parse(JSON.stringify(o.settings.grades));if(Array.isArray(o.settings.events))S.settings.events=JSON.parse(JSON.stringify(o.settings.events));if(Array.isArray(o.settings.prio))S.settings.prio=o.settings.prio.map(String).slice(0,400);
+    if(Array.isArray(o.settings.habits))S.settings.habits=o.settings.habits.filter(h=>h&&h.id).map(h=>({id:String(h.id),t:String(h.t||"").slice(0,80),subs:(h.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80)})),days:Array.isArray(h.days)?h.days.filter(n=>Number.isInteger(n)&&n>=0&&n<7):[]}));if(Array.isArray(o.settings.tasks))S.settings.tasks=o.settings.tasks.filter(x=>x&&x.id&&/^\d{4}-\d{2}-\d{2}$/.test(x.due)&&/^\d{4}-\d{2}-\d{2}$/.test(x.created)).map(x=>({id:String(x.id),t:String(x.t||"").slice(0,80),due:x.due,created:x.created,done:!!x.done,doneAt:/^\d{4}-\d{2}-\d{2}$/.test(x.doneAt)?x.doneAt:null}));if(o.settings.coc&&Array.isArray(o.settings.coc.accounts))S.settings.coc={accounts:o.settings.coc.accounts.filter(a=>a&&a.id).map(a=>({id:String(a.id),name:String(a.name||"Compte").slice(0,30),builders:Math.min(10,Math.max(1,parseInt(a.builders,10)||5))})),builds:(o.settings.coc.builds||[]).filter(b=>b&&b.id&&isFinite(b.end)).map(b=>({id:String(b.id),aid:String(b.aid),t:String(b.t||"").slice(0,60),end:+b.end}))};if(Array.isArray(o.settings.home))S.settings.home=o.settings.home.filter(x=>x&&typeof x.k==="string").map(x=>({k:x.k,on:!!x.on}));if(o.settings.grades&&Array.isArray(o.settings.grades.subjects))S.settings.grades=JSON.parse(JSON.stringify(o.settings.grades));if(Array.isArray(o.settings.events))S.settings.events=JSON.parse(JSON.stringify(o.settings.events));if(Array.isArray(o.settings.prio))S.settings.prio=o.settings.prio.map(String).slice(0,400);
     if(typeof o.settings.name==="string")S.settings.name=o.settings.name.slice(0,30);
     if(o.settings.profile)S.settings.profile=o.settings.profile}
   saveLocal();$("#importIn").value="";$("#ioMsg").textContent=n+" jour"+(n>1?"s":"")+" importé"+(n>1?"s":"")+" ✓";render();
