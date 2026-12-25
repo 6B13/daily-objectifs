@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f5f1ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Daily">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -313,6 +313,7 @@ nav a.navlink{display:grid;place-items:center;gap:2px;color:var(--mute);min-heig
 .cocnext .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(135deg,#ffdf9e,#ffbfd0);color:#5a3a00;border-radius:10px;padding:4px 8px}
 .cocnext .m{flex:1;display:grid;min-width:0}.cocnext .m small{color:var(--mute);font-size:12.5px}.cocnext .m b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav button,nav a.navlink{font-size:9.5px!important;letter-spacing:-.01em}
+@media (display-mode:standalone){body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 6px);z-index:30;pointer-events:none;background:linear-gradient(rgba(43,28,78,.55),rgba(43,28,78,0))}html.night body::after{background:linear-gradient(rgba(10,7,20,.7),rgba(10,7,20,0))}}
 </style>
 </head>
 <body>
