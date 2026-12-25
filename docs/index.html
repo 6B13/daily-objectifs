@@ -1065,7 +1065,7 @@ $("#importBtn").addEventListener("click",()=>{
     if(o.settings.profile)S.settings.profile=o.settings.profile}
   saveLocal();$("#importIn").value="";$("#ioMsg").textContent=n+" jour"+(n>1?"s":"")+" importé"+(n>1?"s":"")+" ✓";render();
 });
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});document.addEventListener("visibilitychange",()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update())})}
 
 {const nb=$("#night"),tm=document.querySelector('meta[name="theme-color"]');
  const sync=()=>{const on=document.documentElement.classList.contains("night");nb.setAttribute("aria-pressed",on);nb.setAttribute("aria-label",on?"Mode clair":"Mode nuit");if(tm)tm.content=on?"#120e1f":"#f5f1ff"};
