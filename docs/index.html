@@ -300,6 +300,9 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
 .hrow label{display:flex;align-items:center;gap:10px;flex:1}.hrow.off span{color:var(--mute)}.hrow .x[disabled]{opacity:.3}
 .filebtn{display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:999px;min-height:48px;font-weight:600;font-size:15px;border:1px solid var(--glassb);background:var(--card)}
 #home .tile.avg b span{font:inherit;color:inherit;letter-spacing:inherit}
+
+#addGoal{flex-wrap:wrap}#addGoal #goalIn{flex:1}.due{width:100%;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}.due input{flex:1;min-height:42px}
+.dl{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}.dl.late{color:#d0386a;font-weight:600}.dl.now{color:#b07a00;font-weight:600}html.night .dl.now{color:#ffd46b}html.night .dl.late{color:#ff8fae}
 </style>
 </head>
 <body>
@@ -405,8 +408,9 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
     <form class="row" id="addGoal" style="margin-top:12px">
       <input id="goalIn" placeholder="Nouvel objectif pour aujourd'hui" autocomplete="off">
       <button class="btn">Ajouter</button>
+      <label class="due">Échéance (facultatif)<input type="date" id="goalDue"></label>
     </form>
-    <p class="note">Touche ▲ ▼ pour classer tes objectifs par priorité, et + pour ajouter des sous-objectifs. Les objectifs marqués « chaque jour » reviennent tous les matins, avec leurs sous-objectifs. Choisis un autre jour en haut pour cocher après coup. Gère-les dans les réglages.</p>
+    <p class="note">Ajoute une échéance pour qu'un objectif reste affiché chaque jour jusqu'à ce que tu le coches. Touche ▲ ▼ pour classer tes objectifs par priorité, et + pour ajouter des sous-objectifs. Les objectifs marqués « chaque jour » reviennent tous les matins, avec leurs sous-objectifs. Choisis un autre jour en haut pour cocher après coup. Gère-les dans les réglages.</p>
   </section>
 
   <section id="v-cours" hidden>
@@ -589,6 +593,7 @@ const goalsOf=d=>{
   const done=d.done||{},ex=d.extras||[];
   const wd=parse(d.date).getDay();
   const L=S.settings.habits.filter(h=>!(h.days&&h.days.length)||h.days.includes(wd)).map(h=>{const subs=(h.subs||[]).map(x=>({id:x.id,t:x.t,done:!!done[x.id]}));return{id:h.id,t:h.t,daily:true,days:h.days&&h.days.length?h.days:null,subs,done:!!done[h.id]||(subs.length>0&&subs.every(x=>x.done))}})
+   .concat((S.settings.tasks||[]).filter(x=>x.created<=d.date&&(!x.done||x.doneAt>=d.date)).map(x=>({id:x.id,t:x.t,daily:false,task:true,due:x.due,subs:[],done:!!x.done&&x.doneAt<=d.date})))
    .concat(ex.map(x=>{const subs=(x.subs||[]).map(y=>({id:y.id,t:y.t,done:!!y.done}));return{id:x.id,t:x.t,daily:false,subs,done:!!x.done||(subs.length>0&&subs.every(y=>y.done))}}));
   const pr=S.settings.prio||[],ix=id=>{const i=pr.indexOf(id);return i<0?1e6:i};
   return L.map((g,i)=>[g,i]).sort((a,b)=>(ix(a[0].id)-ix(b[0].id))||(a[1]-b[1])).map(x=>x[0]);
@@ -604,7 +609,7 @@ function macroRows(t,T,suffix){
 }
 function goalRow(g,full){
   const id=esc(g.id),n=g.subs.length,dn=g.subs.filter(x=>x.done).length;
-  return `<div class="gwrap${full?" full":""}"><div class="goal${g.done?" done":""}"><label><input type="checkbox" data-g="${id}" ${g.done?"checked":""}><span>${esc(g.t)}</span></label>${n?`<span class="tag">${dn}/${n}</span>`:""}${g.daily?(g.days?`<span class="tag">${daysLbl(g.days)}</span>`:full?'<span class="tag" title="Chaque jour" aria-label="Chaque jour">↻</span>':'<span class="tag">chaque jour</span>'):""}${full?`<span class="acts"><button class="x" data-up="${id}" aria-label="Monter">▲</button><button class="x" data-down="${id}" aria-label="Descendre">▼</button><button class="x" data-addsub="${id}" aria-label="Ajouter un sous-objectif">+</button>${g.daily?"":`<button class="x" data-dg="${id}" aria-label="Supprimer">×</button>`}</span>`:""}</div>
+  return `<div class="gwrap${full?" full":""}"><div class="goal${g.done?" done":""}"><label><input type="checkbox" data-g="${id}" ${g.done?"checked":""}><span>${esc(g.t)}${g.task?dueTag(g):""}</span></label>${n?`<span class="tag">${dn}/${n}</span>`:""}${g.daily?(g.days?`<span class="tag">${daysLbl(g.days)}</span>`:full?'<span class="tag" title="Chaque jour" aria-label="Chaque jour">↻</span>':'<span class="tag">chaque jour</span>'):""}${full?`<span class="acts"><button class="x" data-up="${id}" aria-label="Monter">▲</button><button class="x" data-down="${id}" aria-label="Descendre">▼</button>${g.task?"":`<button class="x" data-addsub="${id}" aria-label="Ajouter un sous-objectif">+</button>`}${g.daily?"":`<button class="x" data-dg="${id}" aria-label="Supprimer">×</button>`}</span>`:""}</div>
   ${n?`<div class="subs">${g.subs.map(x=>`<div class="goal sub${x.done?" done":""}"><label><input type="checkbox" data-gs="${id}" data-s="${esc(x.id)}" ${x.done?"checked":""}><span>${esc(x.t)}</span></label>${full?`<button class="x" data-ds="${id}" data-s="${esc(x.id)}" aria-label="Supprimer">×</button>`:""}</div>`).join("")}</div>`:""}
   ${full?`<form class="row subf" data-subf="${id}" hidden><input placeholder="Sous-objectif" autocomplete="off"><button class="btn">Ajouter</button></form>`:""}</div>`;
 }
@@ -669,6 +674,7 @@ function renderStats(){
 /* ---------- actions ---------- */
 document.addEventListener("change",e=>{
   const ds=e.target.dataset||{};const d=day();const on=e.target.checked;
+  if(ds.g){const tk=(S.settings.tasks||[]).find(x=>x.id===ds.g);if(tk){tk.done=on;tk.doneAt=on?d.date:null;persist("settings");render();return}}
   if(ds.g){const g=ds.g,x=d.extras.find(x=>x.id===g),h=S.settings.habits.find(h=>h.id===g);
     if(x){x.done=on;(x.subs||[]).forEach(y=>y.done=on)}else{d.done[g]=on;if(h)(h.subs||[]).forEach(y=>d.done[y.id]=on)}}
   else if(ds.gs){const x=d.extras.find(x=>x.id===ds.gs);
@@ -685,13 +691,19 @@ document.addEventListener("click",e=>{
     if(i>=0&&j>=0&&j<ids.length){[ids[i],ids[j]]=[ids[j],ids[i]];const old=(S.settings.prio||[]).filter(x=>!ids.includes(x));S.settings.prio=ids.concat(old).slice(0,400);persist("settings");render()}return}
   if(b.dataset.addsub){const f=document.querySelector(`form[data-subf="${CSS.escape(b.dataset.addsub)}"]`);if(f){f.hidden=!f.hidden;if(!f.hidden)f.querySelector("input").focus()}return}
   if(b.dataset.ds){const x=d.extras.find(x=>x.id===b.dataset.ds);if(x){x.subs=(x.subs||[]).filter(y=>y.id!==b.dataset.s);persist(d.date)}else{const h=S.settings.habits.find(h=>h.id===b.dataset.ds);if(h){h.subs=(h.subs||[]).filter(y=>y.id!==b.dataset.s);persist("settings")}}render();return}
+  if(b.dataset.dg&&(S.settings.tasks||[]).some(x=>x.id===b.dataset.dg)){S.settings.tasks=S.settings.tasks.filter(x=>x.id!==b.dataset.dg);persist("settings");render();return}
   if(b.dataset.dg){d.extras=d.extras.filter(x=>x.id!==b.dataset.dg);persist(d.date);render()}
   if(b.dataset.q){const q=QUICK[+b.dataset.q];addFood(Object.assign({},q,{meal:mealNow()}));b.textContent="✓";setTimeout(()=>b.textContent="+",900)}
   if(b.dataset.dh){S.settings.habits=S.settings.habits.filter(h=>h.id!==b.dataset.dh);renderHabits()}
 });
 function addFood(f){const d=day();d.foods.push({id:uid(),name:String(f.name||"Aliment").slice(0,80),kcal:num(f.kcal),p:num(f.p),c:num(f.c),f:num(f.f),score:SCORES.includes(f.score)?f.score:"",meal:f.meal??mealNow(),ts:Date.now()});persist(d.date);render()}
 function addExtra(inp){const t=inp.value.trim();if(!t)return;const d=day();d.extras.push({id:uid(),t:t.slice(0,80),done:false,subs:[]});inp.value="";persist(d.date);render()}
-$("#addGoal").addEventListener("submit",e=>{e.preventDefault();addExtra($("#goalIn"))});
+$("#addGoal").addEventListener("submit",e=>{e.preventDefault();const due=$("#goalDue").value,t=$("#goalIn").value.trim();
+  if(due&&t){(S.settings.tasks=S.settings.tasks||[]).push({id:uid(),t:t.slice(0,80),due,created:sel<today()?sel:today(),done:false,doneAt:null});$("#goalIn").value="";$("#goalDue").value="";persist("settings");render();return}
+  addExtra($("#goalIn"))});
+function dueTag(g){const tk=today(),late=!g.done&&g.due<tk,dd=parse(g.due);
+  const lbl=g.due===tk?"pour aujourd'hui":late?"en retard":"avant "+dd.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"}).replace(".","");
+  return `<small class="dl${late?" late":g.due===tk?" now":""}">${lbl}</small>`}
 $("#addGoalH").addEventListener("submit",e=>{e.preventDefault();addExtra($("#goalInH"))});
 document.addEventListener("submit",e=>{const f=e.target.closest("form[data-subf]");if(!f)return;e.preventDefault();const t=f.querySelector("input").value.trim();if(!t)return;const id=f.dataset.subf,d=day();
   const x=d.extras.find(x=>x.id===id);if(x){(x.subs=x.subs||[]).push({id:uid(),t:t.slice(0,80),done:false});x.done=false;persist(d.date)}else{const h=S.settings.habits.find(h=>h.id===id);if(h){(h.subs=h.subs||[]).push({id:uid(),t:t.slice(0,80)});d.done[id]=false;persist("settings");persist(d.date)}}render()});
@@ -982,7 +994,7 @@ $("#importBtn").addEventListener("click",()=>{
     const clean={date:k,foods:(d.foods||[]).filter(f=>f&&f.id).map(f=>({id:String(f.id),name:String(f.name||"Aliment").slice(0,80),kcal:num(f.kcal),p:num(f.p),c:num(f.c),f:num(f.f),score:SCORES.includes(f.score)?f.score:"",meal:[0,1,2,3].includes(f.meal)?f.meal:0,ts:num(f.ts)})),done:Object.fromEntries(Object.entries(d.done||{}).map(([a,b])=>[String(a),!!b])),extras:(d.extras||[]).filter(x=>x&&x.id).map(x=>({id:String(x.id),t:String(x.t||"").slice(0,80),done:!!x.done,subs:(x.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80),done:!!y.done}))}))};
     S.days[k]=S.days[k]?mergeDay(S.days[k],clean):clean;n++}
   if(o.settings&&o.settings.targets){const t=o.settings.targets;S.settings.targets={kcal:num(t.kcal)||2200,p:num(t.p)||140,c:num(t.c)||240,f:num(t.f)||70};
-    if(Array.isArray(o.settings.habits))S.settings.habits=o.settings.habits.filter(h=>h&&h.id).map(h=>({id:String(h.id),t:String(h.t||"").slice(0,80),subs:(h.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80)})),days:Array.isArray(h.days)?h.days.filter(n=>Number.isInteger(n)&&n>=0&&n<7):[]}));if(Array.isArray(o.settings.home))S.settings.home=o.settings.home.filter(x=>x&&typeof x.k==="string").map(x=>({k:x.k,on:!!x.on}));if(o.settings.grades&&Array.isArray(o.settings.grades.subjects))S.settings.grades=JSON.parse(JSON.stringify(o.settings.grades));if(Array.isArray(o.settings.events))S.settings.events=JSON.parse(JSON.stringify(o.settings.events));if(Array.isArray(o.settings.prio))S.settings.prio=o.settings.prio.map(String).slice(0,400);
+    if(Array.isArray(o.settings.habits))S.settings.habits=o.settings.habits.filter(h=>h&&h.id).map(h=>({id:String(h.id),t:String(h.t||"").slice(0,80),subs:(h.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80)})),days:Array.isArray(h.days)?h.days.filter(n=>Number.isInteger(n)&&n>=0&&n<7):[]}));if(Array.isArray(o.settings.tasks))S.settings.tasks=o.settings.tasks.filter(x=>x&&x.id&&/^\d{4}-\d{2}-\d{2}$/.test(x.due)&&/^\d{4}-\d{2}-\d{2}$/.test(x.created)).map(x=>({id:String(x.id),t:String(x.t||"").slice(0,80),due:x.due,created:x.created,done:!!x.done,doneAt:/^\d{4}-\d{2}-\d{2}$/.test(x.doneAt)?x.doneAt:null}));if(Array.isArray(o.settings.home))S.settings.home=o.settings.home.filter(x=>x&&typeof x.k==="string").map(x=>({k:x.k,on:!!x.on}));if(o.settings.grades&&Array.isArray(o.settings.grades.subjects))S.settings.grades=JSON.parse(JSON.stringify(o.settings.grades));if(Array.isArray(o.settings.events))S.settings.events=JSON.parse(JSON.stringify(o.settings.events));if(Array.isArray(o.settings.prio))S.settings.prio=o.settings.prio.map(String).slice(0,400);
     if(typeof o.settings.name==="string")S.settings.name=o.settings.name.slice(0,30);
     if(o.settings.profile)S.settings.profile=o.settings.profile}
   saveLocal();$("#importIn").value="";$("#ioMsg").textContent=n+" jour"+(n>1?"s":"")+" importé"+(n>1?"s":"")+" ✓";render();
