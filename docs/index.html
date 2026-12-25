@@ -84,7 +84,7 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .prog{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .prog .bar{flex:1;margin:0;height:12px}
 nav{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom) + 12px);z-index:5;pointer-events:none}
-nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;background:var(--deep);border-radius:28px;max-width:600px;pointer-events:auto;box-shadow:0 10px 30px rgba(45,30,58,.25)}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px;background:var(--deep);border-radius:28px;max-width:600px;pointer-events:auto;box-shadow:0 10px 30px rgba(45,30,58,.25)}
 nav button{display:grid;place-items:center;gap:2px;font-size:12px;color:#cbbfd8;min-height:56px;padding:4px 0;border-radius:22px}
 nav button svg{width:24px;height:24px}
 nav button[aria-current=page]{color:var(--deep);background:var(--lil);font-weight:600}
@@ -226,6 +226,34 @@ html.night #splash{background:radial-gradient(60% 45% at 15% 10%,rgba(201,182,25
 html.night #splash .btn{background:#f3efff;color:#1d1630}
 html.night nav .wrap{background:var(--card)}
 @media(max-width:380px){.hero{grid-template-columns:108px minmax(0,1fr)}.hero .ring{width:108px;height:108px}.hero .rn{width:108px}.hero .rn b{font-size:22px}}
+
+.quick4{display:flex;gap:8px;margin-top:10px}.quick4 .qk{flex:1 1 0}.qk[hidden]{display:none}
+.qk{border-radius:20px;min-height:76px;display:grid;place-items:center;align-content:center;gap:4px;font:500 13px 'Space Grotesk',sans-serif;color:var(--ink);cursor:pointer;padding:8px 4px}
+.qk svg{width:24px;height:24px;color:#9b84f0}.qk input{display:none}
+.addg{margin-top:8px}.addg input{flex:1}.addg .btn{width:48px;padding:0;font-size:22px}
+.gwrap{display:grid;gap:6px}
+.subs{display:grid;gap:6px;margin-left:22px;padding-left:12px;border-left:2px solid var(--line)}
+.goal.sub{min-height:46px;padding:2px 6px 2px 10px}.goal.sub input{width:22px;height:22px}.goal.sub input:checked::after{width:6px;height:10px}
+.goal .x{width:32px;min-height:36px;font-size:14px}
+.subf{margin-left:34px}
+.hero.zero .ring{filter:none}
+#splash .au{margin-top:16px;font-size:16px;opacity:.75}
+@media(max-width:380px){.qk{font-size:12px;min-height:68px}}
+
+.subf[hidden]{display:none}
+.gwrap.full .goal{flex-wrap:wrap;row-gap:0}
+.gwrap.full .goal label{flex:1 1 35%}
+.acts{display:flex;margin-left:auto}
+.acts .x{width:34px;min-height:40px;font-size:13px;color:var(--mute)}
+.cdot{width:12px;height:38px;border-radius:8px;flex:none}
+.item.slot .t small{font-size:14px}
+.tag.late{background:#ffbfd0;color:#7a1f3d}
+.hwf{display:grid;gap:8px;margin-top:10px}.hwf .row select{flex:1.2}.hwf .row input[type=date]{flex:1;min-width:0}
+.cf{display:grid;gap:8px;margin-top:8px}.cf .row>*{flex:1;min-width:0}
+.swatches{display:flex;gap:8px}.swatches button{width:40px;height:40px;min-height:40px;border-radius:50%;border:2px solid transparent}
+.swatches button[aria-pressed=true]{border-color:var(--ink)}
+small.sl{display:flex;align-items:center;gap:4px}small.sl .x{width:28px;min-height:28px;font-size:13px}
+nav button{font-size:11px}
 </style>
 </head>
 <body>
@@ -233,7 +261,8 @@ html.night nav .wrap{background:var(--card)}
   <div>
     <div class="mark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2d1e3a" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div>
     <div class="d" id="sDate"></div>
-    <div class="q" id="sQuote">Un pas de plus qu'hier, c'est déjà gagner.</div>
+    <div class="q" id="sQuote"></div>
+    <div class="au" id="sAuthor"></div>
     <button class="btn" id="go">C'est parti</button>
   </div>
 </div>
@@ -244,7 +273,7 @@ html.night nav .wrap{background:var(--card)}
       <div><small id="hDate">Aujourd'hui</small><h1 id="hello">Bonjour</h1></div>
       <div class="hbtns"><button class="gear moon" id="night" aria-label="Mode nuit" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="gear" id="openSet" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     </div>
-    <div class="quote" id="hQuote"></div>
+    
     <div class="sync" id="sync"></div>
   </div>
 </header>
@@ -260,11 +289,15 @@ html.night nav .wrap{background:var(--card)}
     </div>
     <div class="duo"><div class="glass tile"><span>Reste</span><b id="kLeft">0</b><span>kcal</span></div><div class="glass tile"><span>Objectifs</span><b id="gMini">0/0</b><span id="gSub">aujourd'hui</span></div></div>
     <div class="chips" id="chips"></div>
+    <div class="quick4">
+      <label class="glass qk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>Photo<input type="file" accept="image/*" capture="environment" id="camH"></label>
+      <button class="glass qk" id="qkScan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>Code-barres</button>
+      <button class="glass qk" id="qkText" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Décrire</button>
+      <button class="glass qk" id="qkFav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favori</button>
+    </div>
     <h2>Objectifs du jour</h2>
-    <div class="prog"><div class="bar"><i id="gBar" style="background:var(--ok);width:0"></i></div><b id="gTxt">0/0</b></div>
     <div class="list" id="goalsMini"></div>
-    <h2>Repas</h2>
-    <div id="meals"></div>
+    <form class="row addg" id="addGoalH"><input id="goalInH" placeholder="Ajouter un objectif" autocomplete="off"><button class="btn" aria-label="Ajouter l'objectif">+</button></form>
   </section>
 
   <section id="v-add" hidden>
@@ -281,7 +314,9 @@ html.night nav .wrap{background:var(--card)}
       <button class="btn" id="analyze">Analyser</button>
     </div>
         <div id="result"></div>
-    <h2>Favoris rapides</h2>
+    <h2 id="jTitle">Aliments du jour</h2>
+    <div class="list" id="journal"></div>
+    <h2 id="favT">Favoris rapides</h2>
     <div class="list" id="quick"></div>
   </section>
 
@@ -293,7 +328,19 @@ html.night nav .wrap{background:var(--card)}
       <input id="goalIn" placeholder="Nouvel objectif pour aujourd'hui" autocomplete="off">
       <button class="btn">Ajouter</button>
     </form>
-    <p class="note">Les objectifs marqués « chaque jour » reviennent tous les matins. Choisis un autre jour en haut pour cocher après coup. Gère-les dans les réglages.</p>
+    <p class="note">Touche ▲ ▼ pour classer tes objectifs par priorité, et + pour ajouter des sous-objectifs. Les objectifs marqués « chaque jour » reviennent tous les matins, avec leurs sous-objectifs. Choisis un autre jour en haut pour cocher après coup. Gère-les dans les réglages.</p>
+  </section>
+
+  <section id="v-cours" hidden>
+    <h2 id="cTitle">Cours du jour</h2>
+    <div class="list" id="slots"></div>
+    <h2>Devoirs et révisions</h2>
+    <div class="list" id="hw"></div>
+    <form class="hwf" id="hwForm">
+      <input id="hwIn" placeholder="Ex : exercices 4 à 7, réviser le chapitre 3" autocomplete="off">
+      <div class="row"><select id="hwCourse" aria-label="Cours"></select><input type="date" id="hwDue" aria-label="Pour le"><button class="btn">Ajouter</button></div>
+    </form>
+    <button class="btn2" id="openCourses" type="button" style="width:100%;margin-top:16px">Gérer mes cours et mon emploi du temps</button>
   </section>
 
   <section id="v-stats" hidden>
@@ -310,6 +357,7 @@ html.night nav .wrap{background:var(--card)}
   <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Aujourd'hui</button>
   <button data-v="add" class="add"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Ajouter</button>
   <button data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Objectifs</button>
+  <button data-v="cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg>Cours</button>
   <button data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Bilan</button>
 </div></nav>
 
@@ -319,6 +367,24 @@ html.night nav .wrap{background:var(--card)}
   <p class="note" id="scanMsg">Vise le code-barres du produit.</p>
   <form class="row" id="codeForm"><input id="codeIn" inputmode="numeric" placeholder="Ou tape le numéro sous le code-barres" autocomplete="off"><button class="btn">OK</button></form>
   <p class="note">Données produits : Open Food Facts, base libre et collaborative.</p>
+</div></div>
+<div class="sheet" id="coursesSheet" hidden><div class="in" role="dialog" aria-label="Mes cours">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Mes cours</h2><button class="btn2" id="closeCourses">Fermer</button></div>
+  <div class="list" id="courseList" style="margin-top:14px"></div>
+  <h3 style="margin-top:18px;font-size:17px">Ajouter un cours</h3>
+  <form id="courseForm" class="cf">
+    <input id="cName" placeholder="Nom du cours, ex : Mathématiques" autocomplete="off">
+    <div class="swatches" id="cColors"></div>
+    <button class="btn" style="width:100%">Ajouter le cours</button>
+  </form>
+  <h3 style="margin-top:18px;font-size:17px">Ajouter un créneau</h3>
+  <form id="slotForm" class="cf">
+    <select id="sCourse" aria-label="Cours"></select>
+    <div class="row"><select id="sDay" aria-label="Jour"></select><input type="time" id="sStart" value="08:00" aria-label="Début"><input type="time" id="sEnd" value="10:00" aria-label="Fin"></div>
+    <input id="sRoom" placeholder="Salle (facultatif)" autocomplete="off">
+    <button class="btn" style="width:100%">Ajouter le créneau</button>
+  </form>
+  <p class="note" id="cMsg"></p>
 </div></div>
 <div class="sheet" id="calSheet" hidden><div class="in" role="dialog" aria-label="Calendrier">
   <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Calendrier</h2><button class="btn2" id="closeCal">Fermer</button></div>
@@ -382,32 +448,7 @@ html.night nav .wrap{background:var(--card)}
 <script>try{if(localStorage.getItem("daily-theme")==="night")document.documentElement.classList.add("night")}catch(e){}</script>
 <script>
 {
-const QUOTES=[
-"Un pas de plus qu'hier, c'est déjà gagner.",
-"La discipline, c'est choisir ce que tu veux le plus plutôt que ce que tu veux maintenant.",
-"Tu n'as pas besoin d'être parfait, juste régulier.",
-"Les petits efforts répétés font les grands changements.",
-"Ton corps entend tout ce que ton esprit lui dit. Parle-lui bien.",
-"Aujourd'hui compte. Fais-le compter.",
-"La motivation te lance, l'habitude te fait avancer.",
-"Chaque repas est une nouvelle chance de bien faire.",
-"Fais aujourd'hui ce que ton toi de demain te remerciera d'avoir fait.",
-"Pas d'excuses, juste des ajustements.",
-"Le progrès, pas la perfection.",
-"Commence là où tu es, avec ce que tu as.",
-"Une journée réussie, c'est une suite de bons petits choix.",
-"Tu es plus fort que ta dernière excuse.",
-"Ce qui se mesure s'améliore.",
-"Sois fier de chaque case cochée.",
-"Le meilleur moment pour commencer, c'était hier. Le deuxième, c'est maintenant.",
-"Garde le cap, même quand c'est lent.",
-"La constance bat le talent quand le talent n'est pas constant.",
-"Prends soin de ton corps, c'est le seul endroit où tu vis.",
-"Un objectif sans plan n'est qu'un souhait. Coche ta liste.",
-"Rien ne change si rien ne change.",
-"Tu ne regretteras jamais une bonne séance.",
-"Concentre-toi sur la prochaine bonne décision."
-];
+const QUOTES=[["Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.", "Sénèque"], ["Il n'y a pas de vent favorable pour celui qui ne sait pas où il va.", "Sénèque"], ["Ce qui fait obstacle à l'action fait avancer l'action. Ce qui barre la route devient la route.", "Marc Aurèle"], ["Ce ne sont pas les choses qui troublent les hommes, mais les jugements qu'ils portent sur elles.", "Épictète"], ["Nous sommes ce que nous faisons de manière répétée. L'excellence n'est donc pas un acte, mais une habitude.", "Will Durant, d'après Aristote"], ["Le voyage de mille lieues commence par un pas.", "Lao Tseu"], ["Exige beaucoup de toi-même et attends peu des autres.", "Confucius"], ["Rien n'est permanent, sauf le changement.", "Héraclite"], ["Il n'est point de bonheur sans liberté, ni de liberté sans courage.", "Périclès"], ["Connais-toi toi-même.", "Inscription du temple de Delphes"], ["Un esprit sain dans un corps sain.", "Juvénal"], ["Cueille le jour présent.", "Horace"], ["La fortune sourit aux audacieux.", "Virgile"], ["Par des sentiers ardus jusqu'aux étoiles.", "Maxime latine"], ["Hâte-toi lentement.", "Auguste"], ["Rien ne sert de courir ; il faut partir à point.", "Jean de La Fontaine"], ["Patience et longueur de temps font plus que force ni que rage.", "Jean de La Fontaine"], ["Aide-toi, le Ciel t'aidera.", "Jean de La Fontaine"], ["Vingt fois sur le métier remettez votre ouvrage.", "Nicolas Boileau"], ["À vaincre sans péril, on triomphe sans gloire.", "Pierre Corneille"], ["Qui veut voyager loin ménage sa monture.", "Jean Racine"], ["Il faut cultiver notre jardin.", "Voltaire"], ["La plus grande chose du monde, c'est de savoir être à soi.", "Michel de Montaigne"], ["Le génie n'est qu'une plus grande aptitude à la patience.", "Buffon"], ["Ceux qui vivent, ce sont ceux qui luttent.", "Victor Hugo"], ["Fais de ta vie un rêve, et d'un rêve, une réalité.", "Antoine de Saint-Exupéry"], ["Au milieu de l'hiver, j'ai découvert en moi un invincible été.", "Albert Camus"], ["Il faut imaginer Sisyphe heureux.", "Albert Camus"], ["L'homme n'est rien d'autre que ce qu'il se fait.", "Jean-Paul Sartre"], ["Ce qui ne me tue pas me rend plus fort.", "Friedrich Nietzsche"], ["Deviens ce que tu es.", "Friedrich Nietzsche"], ["Je suis le maître de mon destin, je suis le capitaine de mon âme.", "William Ernest Henley"], ["La vie, c'est comme une bicyclette : il faut avancer pour ne pas perdre l'équilibre.", "Albert Einstein"], ["L'imagination est plus importante que le savoir.", "Albert Einstein"], ["Dans la vie, rien n'est à craindre, tout est à comprendre.", "Marie Curie"], ["Le hasard ne favorise que les esprits préparés.", "Louis Pasteur"], ["Le génie, c'est un pour cent d'inspiration et quatre-vingt-dix-neuf pour cent de transpiration.", "Thomas Edison"], ["Fais ce que tu peux, avec ce que tu as, là où tu es.", "Theodore Roosevelt"], ["Crois que tu peux, et tu as déjà fait la moitié du chemin.", "Theodore Roosevelt"], ["La seule chose dont nous devons avoir peur, c'est la peur elle-même.", "Franklin D. Roosevelt"], ["La victoire appartient au plus persévérant.", "Napoléon Bonaparte"], ["Ce n'est pas la montagne que nous conquérons, mais nous-mêmes.", "Edmund Hillary"], ["Tout ce que nous sommes est le résultat de ce que nous avons pensé.", "Le Dhammapada"], ["Sois comme l'eau, mon ami.", "Bruce Lee"], ["Vole comme un papillon, pique comme une abeille.", "Mohamed Ali"], ["J'ai détesté chaque minute d'entraînement, mais je me suis dit : n'abandonne pas. Souffre maintenant et vis le reste de ta vie en champion.", "Mohamed Ali"], ["J'ai échoué encore et encore dans ma vie. Et c'est pour cela que je réussis.", "Michael Jordan"], ["Le talent fait gagner des matchs, mais le travail d'équipe et l'intelligence font gagner des championnats.", "Michael Jordan"], ["Tu rates cent pour cent des tirs que tu ne tentes pas.", "Wayne Gretzky"], ["Le succès n'est pas un accident. C'est du travail, de la persévérance, de l'apprentissage, du sacrifice et surtout l'amour de ce que l'on fait.", "Pelé"], ["La discipline est le pont entre les objectifs et leur accomplissement.", "Jim Rohn"], ["Prends soin de ton corps. C'est le seul endroit où tu es obligé de vivre.", "Jim Rohn"], ["Le pessimiste se plaint du vent, l'optimiste espère qu'il va changer, le réaliste ajuste ses voiles.", "William Arthur Ward"], ["La persévérance rend l'impossible possible, le possible probable et le probable certain.", "Robert Half"], ["Le seul endroit où le succès vient avant le travail, c'est dans le dictionnaire.", "Vidal Sassoon"], ["La seule façon de faire du bon travail, c'est d'aimer ce que vous faites.", "Steve Jobs"], ["Restez affamés, restez fous.", "Steve Jobs"], ["Tombe sept fois, relève-toi huit.", "Proverbe japonais"], ["Le meilleur moment pour planter un arbre, c'était il y a vingt ans. Le deuxième meilleur moment, c'est maintenant.", "Proverbe chinois"], ["Petit à petit, l'oiseau fait son nid.", "Proverbe français"], ["L'avenir appartient à ceux qui se lèvent tôt.", "Proverbe français"], ["Quand on veut, on peut.", "Proverbe français"], ["Ne remets pas à demain ce que tu peux faire aujourd'hui.", "Proverbe"]];
 const MEALS=["Petit-déj","Déjeuner","Collation","Dîner"];
 const SCORES=["A","B","C","D","E"];
 const QUICK=[
@@ -448,11 +489,11 @@ function mergeDay(a,b){
 
 /* ---------- splash + header ---------- */
 const now=new Date();
-const qi=Math.floor(Math.random()*QUOTES.length);
+const dn0=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5),qi=(dn0*37)%QUOTES.length;
 const longDate=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
-$("#sQuote").textContent=QUOTES[qi];
+$("#sQuote").textContent="« "+QUOTES[qi][0]+" »";$("#sAuthor").textContent=QUOTES[qi][1];
 $("#sDate").textContent=longDate.charAt(0).toUpperCase()+longDate.slice(1);
-$("#hQuote").textContent="« "+QUOTES[qi]+" »";
+
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const parse=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
 $("#go").addEventListener("click",()=>{$("#splash").classList.add("out");setTimeout(()=>$("#splash").hidden=true,400)});
@@ -468,7 +509,13 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 
 /* ---------- computations ---------- */
 const totals=d=>d.foods.reduce((a,f)=>(a.kcal+=f.kcal,a.p+=f.p,a.c+=f.c,a.f+=f.f,a),{kcal:0,p:0,c:0,f:0});
-const goalsOf=d=>S.settings.habits.map(h=>({id:h.id,t:h.t,daily:true,done:!!d.done[h.id]})).concat(d.extras.map(x=>({id:x.id,t:x.t,daily:false,done:!!x.done})));
+const goalsOf=d=>{
+  const done=d.done||{},ex=d.extras||[];
+  const L=S.settings.habits.map(h=>{const subs=(h.subs||[]).map(x=>({id:x.id,t:x.t,done:!!done[x.id]}));return{id:h.id,t:h.t,daily:true,subs,done:!!done[h.id]||(subs.length>0&&subs.every(x=>x.done))}})
+   .concat(ex.map(x=>{const subs=(x.subs||[]).map(y=>({id:y.id,t:y.t,done:!!y.done}));return{id:x.id,t:x.t,daily:false,subs,done:!!x.done||(subs.length>0&&subs.every(y=>y.done))}}));
+  const pr=S.settings.prio||[],ix=id=>{const i=pr.indexOf(id);return i<0?1e6:i};
+  return L.map((g,i)=>[g,i]).sort((a,b)=>(ix(a[0].id)-ix(b[0].id))||(a[1]-b[1])).map(x=>x[0]);
+};
 const dayMark=k=>{const d=S.days[k];if(!d)return"";const gs=goalsOf(d);if(gs.length&&gs.every(g=>g.done))return"ok";return d.foods.length?"on":""};
 const mealNow=()=>{const h=new Date().getHours();return h<11?0:h<15?1:h<18?2:3};
 
@@ -478,8 +525,11 @@ function macroRows(t,T,suffix){
     const pct=Math.min(100,T[k]?t[k]/T[k]*100:0);const rest=T[k]-t[k];
     return `<div><div class="l"><span>${n}</span><b>${fmt(t[k])} / ${fmt(T[k])} g</b></div><div class="bar"><i style="width:${pct}%;background:${col}"></i></div>${suffix?`<div class="left">${rest>=0?"Reste "+fmt(rest)+" g":"+"+fmt(-rest)+" g au-dessus"}</div>`:""}</div>`}).join("");
 }
-function goalRow(g){
-  return `<div class="goal${g.done?" done":""}"><label><input type="checkbox" data-g="${esc(g.id)}" ${g.done?"checked":""}><span>${esc(g.t)}</span></label>${g.daily?'<span class="tag">chaque jour</span>':`<button class="x" data-dg="${esc(g.id)}" aria-label="Supprimer">×</button>`}</div>`;
+function goalRow(g,full){
+  const id=esc(g.id),n=g.subs.length,dn=g.subs.filter(x=>x.done).length;
+  return `<div class="gwrap${full?" full":""}"><div class="goal${g.done?" done":""}"><label><input type="checkbox" data-g="${id}" ${g.done?"checked":""}><span>${esc(g.t)}</span></label>${n?`<span class="tag">${dn}/${n}</span>`:""}${g.daily?(full?'<span class="tag" title="Chaque jour" aria-label="Chaque jour">↻</span>':'<span class="tag">chaque jour</span>'):""}${full?`<span class="acts"><button class="x" data-up="${id}" aria-label="Monter">▲</button><button class="x" data-down="${id}" aria-label="Descendre">▼</button><button class="x" data-addsub="${id}" aria-label="Ajouter un sous-objectif">+</button>${g.daily?"":`<button class="x" data-dg="${id}" aria-label="Supprimer">×</button>`}</span>`:""}</div>
+  ${n?`<div class="subs">${g.subs.map(x=>`<div class="goal sub${x.done?" done":""}"><label><input type="checkbox" data-gs="${id}" data-s="${esc(x.id)}" ${x.done?"checked":""}><span>${esc(x.t)}</span></label>${full?`<button class="x" data-ds="${id}" data-s="${esc(x.id)}" aria-label="Supprimer">×</button>`:""}</div>`).join("")}</div>`:""}
+  ${full?`<form class="row subf" data-subf="${id}" hidden><input placeholder="Sous-objectif" autocomplete="off"><button class="btn">Ajouter</button></form>`:""}</div>`;
 }
 function render(){
   const d=day(),T=S.settings.targets,t=totals(d);
@@ -494,27 +544,27 @@ function render(){
   if(view==="today"){
     $("#kcal").textContent=fmt(t.kcal);
     const rest=T.kcal-t.kcal;
-    $("#ringArc").setAttribute("stroke-dasharray",(2*Math.PI*50*Math.min(1,T.kcal?t.kcal/T.kcal:0))+" 999");
+    $("#ringArc").setAttribute("stroke-dasharray",(2*Math.PI*50*Math.min(1,T.kcal?t.kcal/T.kcal:0))+" 999");$("#ringArc").style.display=t.kcal>0?"":"none";$(".hero").classList.toggle("zero",t.kcal===0);
     $("#kLeft").textContent=fmt(Math.abs(rest));$("#kLeft").nextElementSibling.textContent=rest>=0?"kcal":"kcal au-dessus";$("#kLeft").previousElementSibling.textContent=rest>=0?"Reste":"Dépassé";$("#kcalT").textContent="/ "+fmt(T.kcal)+" kcal";
     $("#macs").innerHTML=[["p","Protéines","var(--pP)"],["c","Glucides","var(--pC)"],["f","Lipides","var(--pF)"]].map(([k,n,c])=>`<div><div class="l"><span>${n}</span><b>${fmt(t[k])}<small> / ${fmt(T[k])} g</small></b></div><div class="bar"><i style="width:${Math.min(100,T[k]?t[k]/T[k]*100:0)}%;background:${c}"></i></div></div>`).join("");
     const sc=d.foods.filter(f=>SCORES.includes(f.score));const avg=sc.length?SCORES[Math.round(sc.reduce((a,f)=>a+SCORES.indexOf(f.score),0)/sc.length)]:"";
     $("#chips").innerHTML=`<span class="chip"><b>${d.foods.length}</b> aliment${d.foods.length>1?"s":""}</span>${avg?`<span class="chip">Note moyenne <b>${avg}</b></span>`:""}`;
     const gs=goalsOf(d),dn=gs.filter(g=>g.done).length;
-    $("#gBar").style.width=(gs.length?dn/gs.length*100:0)+"%";$("#gTxt").textContent=dn+"/"+gs.length;$("#gMini").textContent=dn+"/"+gs.length;$("#gSub").textContent=gs.length&&dn===gs.length?"tout est fait !":"aujourd'hui";
-    $("#goalsMini").innerHTML=gs.length?gs.map(goalRow).join(""):'<div class="empty">Aucun objectif. Ajoute-en dans l\'onglet Objectifs.</div>';
-    $("#meals").innerHTML=d.foods.length?MEALS.map((m,i)=>{const fs=d.foods.filter(f=>f.meal===i);if(!fs.length)return"";
-      const k=fs.reduce((a,f)=>a+f.kcal,0);
-      return `<div class="meal">${m} · ${fmt(k)} kcal</div><div class="list">${fs.map(f=>`<div class="item ed" data-ef="${esc(f.id)}"><span class="sc s${SCORES.includes(f.score)?f.score:"-"}">${SCORES.includes(f.score)?f.score:"?"}</span><div class="t"><div>${esc(f.name)}</div><small>P ${fmt(f.p)} g · G ${fmt(f.c)} g · L ${fmt(f.f)} g</small></div><span class="k">${fmt(f.kcal)}</span><button class="x" data-df="${esc(f.id)}" aria-label="Supprimer">×</button></div>`).join("")}</div>`}).join(""):'<div class="empty">${isT?"Rien encore aujourd\'hui.":"Rien de noté ce jour-là."} Touche <b>Ajouter</b> pour scanner ton premier repas.</div>';
+    $("#gMini").textContent=dn+"/"+gs.length;$("#gSub").textContent=gs.length&&dn===gs.length?"tout est fait !":"aujourd'hui";
+    $("#goalsMini").innerHTML=gs.length?gs.map(g=>goalRow(g,false)).join(""):'<div class="empty">Aucun objectif pour l\'instant : ajoute-en un ci-dessous.</div>';
   }
   if(view==="goals"){
     const gs=goalsOf(d),dn=gs.filter(g=>g.done).length;
     $("#gBar2").style.width=(gs.length?dn/gs.length*100:0)+"%";$("#gTxt2").textContent=dn+"/"+gs.length;
-    $("#goals").innerHTML=gs.map(goalRow).join("")||'<div class="empty">Ajoute ton premier objectif ci-dessous.</div>';
+    $("#goals").innerHTML=gs.map(g=>goalRow(g,true)).join("")||'<div class="empty">Ajoute ton premier objectif ci-dessous.</div>';
   }
   if(view==="add"){
+    $("#jTitle").textContent=(isT?"Aliments du jour":"Aliments de ce jour")+(d.foods.length?" · "+fmt(t.kcal)+" kcal":"");
+    $("#journal").innerHTML=d.foods.length?d.foods.slice().sort((a,b)=>(a.meal-b.meal)||(a.ts-b.ts)).map(f=>`<div class="item ed" data-ef="${esc(f.id)}"><span class="sc s${SCORES.includes(f.score)?f.score:"-"}">${SCORES.includes(f.score)?f.score:"?"}</span><div class="t"><div>${esc(f.name)}</div><small>P ${fmt(f.p)} g · G ${fmt(f.c)} g · L ${fmt(f.f)} g</small></div><span class="k">${fmt(f.kcal)}</span><button class="x" data-df="${esc(f.id)}" aria-label="Supprimer">×</button></div>`).join(""):'<div class="empty">Rien de noté pour l\'instant.</div>';
     $("#quick").innerHTML=QUICK.map((q,i)=>`<div class="item"><span class="sc s${q.score}">${q.score}</span><div class="t"><div>${esc(q.name)}</div><small>P ${q.p} g · G ${q.c} g · L ${q.f} g</small></div><span class="k">${q.kcal}</span><button class="btn2" data-q="${i}" aria-label="Ajouter ${esc(q.name)}">+</button></div>`).join("");
   }
   if(view==="stats")renderStats();
+  if(view==="cours")renderCours();
 }
 function renderStats(){
   const T=S.settings.targets,days=[];
@@ -535,8 +585,12 @@ function renderStats(){
 
 /* ---------- actions ---------- */
 document.addEventListener("change",e=>{
-  const g=e.target.dataset&&e.target.dataset.g;if(!g)return;const d=day();
-  const x=d.extras.find(x=>x.id===g);if(x)x.done=e.target.checked;else d.done[g]=e.target.checked;
+  const ds=e.target.dataset||{};const d=day();const on=e.target.checked;
+  if(ds.g){const g=ds.g,x=d.extras.find(x=>x.id===g),h=S.settings.habits.find(h=>h.id===g);
+    if(x){x.done=on;(x.subs||[]).forEach(y=>y.done=on)}else{d.done[g]=on;if(h)(h.subs||[]).forEach(y=>d.done[y.id]=on)}}
+  else if(ds.gs){const x=d.extras.find(x=>x.id===ds.gs);
+    if(x){const y=(x.subs||[]).find(y=>y.id===ds.s);if(y)y.done=on;if(!on)x.done=false}else{d.done[ds.s]=on;if(!on)d.done[ds.gs]=false}}
+  else return;
   persist(d.date);render();
 });
 document.addEventListener("click",e=>{
@@ -544,12 +598,66 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=day();
   if(b.dataset.day){pick(b.dataset.day);$("#calSheet").hidden=true}
   if(b.dataset.df){d.foods=d.foods.filter(f=>f.id!==b.dataset.df);persist(d.date);render()}
+  if(b.dataset.up||b.dataset.down){const id=b.dataset.up||b.dataset.down,ids=goalsOf(d).map(g=>g.id),i=ids.indexOf(id),j=b.dataset.up?i-1:i+1;
+    if(i>=0&&j>=0&&j<ids.length){[ids[i],ids[j]]=[ids[j],ids[i]];const old=(S.settings.prio||[]).filter(x=>!ids.includes(x));S.settings.prio=ids.concat(old).slice(0,400);persist("settings");render()}return}
+  if(b.dataset.addsub){const f=document.querySelector(`form[data-subf="${CSS.escape(b.dataset.addsub)}"]`);if(f){f.hidden=!f.hidden;if(!f.hidden)f.querySelector("input").focus()}return}
+  if(b.dataset.ds){const x=d.extras.find(x=>x.id===b.dataset.ds);if(x){x.subs=(x.subs||[]).filter(y=>y.id!==b.dataset.s);persist(d.date)}else{const h=S.settings.habits.find(h=>h.id===b.dataset.ds);if(h){h.subs=(h.subs||[]).filter(y=>y.id!==b.dataset.s);persist("settings")}}render();return}
   if(b.dataset.dg){d.extras=d.extras.filter(x=>x.id!==b.dataset.dg);persist(d.date);render()}
   if(b.dataset.q){const q=QUICK[+b.dataset.q];addFood(Object.assign({},q,{meal:mealNow()}));b.textContent="✓";setTimeout(()=>b.textContent="+",900)}
   if(b.dataset.dh){S.settings.habits=S.settings.habits.filter(h=>h.id!==b.dataset.dh);renderHabits()}
 });
 function addFood(f){const d=day();d.foods.push({id:uid(),name:String(f.name||"Aliment").slice(0,80),kcal:num(f.kcal),p:num(f.p),c:num(f.c),f:num(f.f),score:SCORES.includes(f.score)?f.score:"",meal:f.meal??mealNow(),ts:Date.now()});persist(d.date);render()}
-$("#addGoal").addEventListener("submit",e=>{e.preventDefault();const t=$("#goalIn").value.trim();if(!t)return;const d=day();d.extras.push({id:uid(),t:t.slice(0,80),done:false});$("#goalIn").value="";persist(d.date);render()});
+function addExtra(inp){const t=inp.value.trim();if(!t)return;const d=day();d.extras.push({id:uid(),t:t.slice(0,80),done:false,subs:[]});inp.value="";persist(d.date);render()}
+$("#addGoal").addEventListener("submit",e=>{e.preventDefault();addExtra($("#goalIn"))});
+$("#addGoalH").addEventListener("submit",e=>{e.preventDefault();addExtra($("#goalInH"))});
+document.addEventListener("submit",e=>{const f=e.target.closest("form[data-subf]");if(!f)return;e.preventDefault();const t=f.querySelector("input").value.trim();if(!t)return;const id=f.dataset.subf,d=day();
+  const x=d.extras.find(x=>x.id===id);if(x){(x.subs=x.subs||[]).push({id:uid(),t:t.slice(0,80),done:false});x.done=false;persist(d.date)}else{const h=S.settings.habits.find(h=>h.id===id);if(h){(h.subs=h.subs||[]).push({id:uid(),t:t.slice(0,80)});d.done[id]=false;persist("settings");persist(d.date)}}render()});
+{const os=document.getElementById("openScan");if(os)$("#qkScan").addEventListener("click",()=>{show("add");os.click()});else $("#qkScan").hidden=true;}
+$("#qkText").addEventListener("click",()=>{show("add");setTimeout(()=>$("#desc").focus(),50)});
+$("#qkFav").addEventListener("click",()=>{show("add");setTimeout(()=>$("#favT").scrollIntoView({behavior:"smooth"}),50)});
+
+/* ---------- cours ---------- */
+const CCOL=["#c9b6ff","#a6ecd2","#ffbfd0","#ffdf9e","#b7c4ff","#ffc9a8"];
+const DAYS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+let cColor=CCOL[0];
+const C=()=>(S.settings.courses=S.settings.courses||[]);
+const HW=()=>(S.settings.hw=S.settings.hw||[]);
+const cById=id=>C().find(c=>c.id===id);
+const dueLabel=k=>{const a=parse(today()),b=parse(k),n=Math.round((b-a)/864e5);return n<0?"en retard":n===0?"aujourd'hui":n===1?"demain":b.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}).replace(".","")};
+function courseOpts(sel){return C().map(c=>`<option value="${esc(c.id)}"${c.id===sel?" selected":""}>${esc(c.name)}</option>`).join("")||'<option value="">Aucun cours</option>'}
+function renderCours(){
+  const sd=parse(sel),wd=(sd.getDay()+6)%7;
+  $("#cTitle").textContent=(sel===today()?"Cours du jour":"Cours du "+sd.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric"}));
+  const sl=[];for(const c of C())for(const x of (c.slots||[]))if(x.day===wd)sl.push({c,x});
+  sl.sort((a,b)=>a.x.start.localeCompare(b.x.start));
+  $("#slots").innerHTML=sl.length?sl.map(({c,x})=>`<div class="item slot"><span class="cdot" style="background:${esc(c.color)}"></span><div class="t"><div>${esc(c.name)}</div><small>${esc(x.start)} – ${esc(x.end)}${x.room?" · "+esc(x.room):""}</small></div><span class="tag">${(()=>{const hw=HW().filter(h=>h.courseId===c.id&&!h.done).length;return hw?hw+" à faire":""})()}</span></div>`).join(""):`<div class="empty">${C().length?"Pas de cours ce jour-là.":"Ajoute tes cours et ton emploi du temps avec le bouton en bas."}</div>`;
+  const list=HW().filter(h=>!h.done||h.doneOn===today()).sort((a,b)=>(a.done-b.done)||(a.due||"9").localeCompare(b.due||"9"));
+  $("#hw").innerHTML=list.length?list.map(h=>{const c=cById(h.courseId);return `<div class="goal${h.done?" done":""}"><label><input type="checkbox" data-hw="${esc(h.id)}" ${h.done?"checked":""}><span>${esc(h.t)}</span></label>${c?`<span class="tag" style="background:${esc(c.color)};color:#2a2140">${esc(c.name)}</span>`:""}${h.due?`<span class="tag${!h.done&&h.due<today()?" late":""}">${dueLabel(h.due)}</span>`:""}<button class="x" data-dhw="${esc(h.id)}" aria-label="Supprimer">×</button></div>`}).join(""):'<div class="empty">Rien à faire pour l\'instant.</div>';
+  const cs=$("#hwCourse"),v=cs.value;cs.innerHTML='<option value="">Sans cours</option>'+C().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");cs.value=v;
+  if(!$("#hwDue").value){const t=parse(today());t.setDate(t.getDate()+1);$("#hwDue").value=key(t)}
+}
+function renderCourseSheet(){
+  $("#cColors").innerHTML=CCOL.map(c=>`<button type="button" data-col="${c}" aria-label="Couleur" aria-pressed="${c===cColor}" style="background:${c}"></button>`).join("");
+  $("#courseList").innerHTML=C().map(c=>`<div class="item"><span class="cdot" style="background:${esc(c.color)}"></span><div class="t"><div>${esc(c.name)}</div>${(c.slots||[]).map(x=>`<small class="sl">${DAYS[x.day]} ${esc(x.start)}–${esc(x.end)}${x.room?" · "+esc(x.room):""} <button class="x" data-dslot="${esc(c.id)}" data-i="${esc(x.id)}" aria-label="Supprimer le créneau">×</button></small>`).join("")||"<small>Aucun créneau</small>"}</div><button class="x" data-dcourse="${esc(c.id)}" aria-label="Supprimer le cours">×</button></div>`).join("")||'<div class="empty">Aucun cours pour l\'instant.</div>';
+  $("#sCourse").innerHTML=courseOpts($("#sCourse").value);
+  if(!$("#sDay").options.length)$("#sDay").innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join("");
+}
+$("#openCourses").addEventListener("click",()=>{$("#cMsg").textContent="";renderCourseSheet();$("#coursesSheet").hidden=false});
+$("#closeCourses").addEventListener("click",()=>{$("#coursesSheet").hidden=true;render()});
+$("#coursesSheet").addEventListener("click",e=>{if(e.target.id==="coursesSheet"){$("#coursesSheet").hidden=true;render();return}
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.col){cColor=b.dataset.col;renderCourseSheet()}
+  if(b.dataset.dcourse){S.settings.courses=C().filter(c=>c.id!==b.dataset.dcourse);persist("settings");renderCourseSheet()}
+  if(b.dataset.dslot){const c=cById(b.dataset.dslot);if(c){c.slots=(c.slots||[]).filter(x=>x.id!==b.dataset.i);persist("settings");renderCourseSheet()}}
+});
+$("#courseForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#cName").value.trim();if(!n)return;const c={id:uid(),name:n.slice(0,40),color:cColor,slots:[]};C().push(c);$("#cName").value="";
+  cColor=CCOL[C().length%CCOL.length];persist("settings");renderCourseSheet();$("#sCourse").value=c.id;$("#cMsg").textContent="Cours ajouté ✓ Ajoute maintenant ses créneaux.";});
+$("#slotForm").addEventListener("submit",e=>{e.preventDefault();const c=cById($("#sCourse").value);if(!c){$("#cMsg").textContent="Ajoute d'abord un cours.";return}
+  const st=$("#sStart").value,en=$("#sEnd").value;if(!st||!en){$("#cMsg").textContent="Indique l'heure de début et de fin.";return}
+  (c.slots=c.slots||[]).push({id:uid(),day:+$("#sDay").value,start:st,end:en,room:$("#sRoom").value.trim().slice(0,30)});$("#sRoom").value="";persist("settings");renderCourseSheet();$("#cMsg").textContent="Créneau ajouté ✓";});
+$("#hwForm").addEventListener("submit",e=>{e.preventDefault();const t=$("#hwIn").value.trim();if(!t)return;HW().push({id:uid(),t:t.slice(0,100),courseId:$("#hwCourse").value,due:$("#hwDue").value||"",done:false});$("#hwIn").value="";persist("settings");render()});
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.hw;if(!id)return;const h=HW().find(h=>h.id===id);if(h){h.done=e.target.checked;h.doneOn=h.done?today():"";persist("settings");render()}});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-dhw]");if(!b)return;S.settings.hw=HW().filter(h=>h.id!==b.dataset.dhw);persist("settings");render()});
 
 /* ---------- day nav + calendar ---------- */
 const shift=n=>{const x=parse(sel);x.setDate(x.getDate()+n);pick(key(x))};
@@ -617,7 +725,7 @@ async function shrink(file){
 async function onFile(e){const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
   try{img=await shrink(f)}catch(_){img=f}
   const p=$("#prev");p.src=URL.createObjectURL(img);p.hidden=false;analyze();}
-$("#cam").addEventListener("change",onFile);$("#gal").addEventListener("change",onFile);
+$("#cam").addEventListener("change",onFile);$("#camH").addEventListener("change",e=>{show("add");onFile(e)});$("#gal").addEventListener("change",onFile);
 $("#analyze").addEventListener("click",analyze);
 $("#desc").addEventListener("keydown",e=>{if(e.key==="Enter")analyze()});
 function resultForm(r,msg){
@@ -687,10 +795,10 @@ $("#importBtn").addEventListener("click",()=>{
   let o;try{o=JSON.parse($("#importIn").value)}catch(e){$("#ioMsg").textContent="Ce texte n'est pas une sauvegarde valide.";return}
   if(!o||typeof o!=="object"||!o.days){$("#ioMsg").textContent="Ce texte n'est pas une sauvegarde valide.";return}
   let n=0;for(const k in o.days){const d=o.days[k];if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(k))continue;
-    const clean={date:k,foods:(d.foods||[]).filter(f=>f&&f.id).map(f=>({id:String(f.id),name:String(f.name||"Aliment").slice(0,80),kcal:num(f.kcal),p:num(f.p),c:num(f.c),f:num(f.f),score:SCORES.includes(f.score)?f.score:"",meal:[0,1,2,3].includes(f.meal)?f.meal:0,ts:num(f.ts)})),done:Object.fromEntries(Object.entries(d.done||{}).map(([a,b])=>[String(a),!!b])),extras:(d.extras||[]).filter(x=>x&&x.id).map(x=>({id:String(x.id),t:String(x.t||"").slice(0,80),done:!!x.done}))};
+    const clean={date:k,foods:(d.foods||[]).filter(f=>f&&f.id).map(f=>({id:String(f.id),name:String(f.name||"Aliment").slice(0,80),kcal:num(f.kcal),p:num(f.p),c:num(f.c),f:num(f.f),score:SCORES.includes(f.score)?f.score:"",meal:[0,1,2,3].includes(f.meal)?f.meal:0,ts:num(f.ts)})),done:Object.fromEntries(Object.entries(d.done||{}).map(([a,b])=>[String(a),!!b])),extras:(d.extras||[]).filter(x=>x&&x.id).map(x=>({id:String(x.id),t:String(x.t||"").slice(0,80),done:!!x.done,subs:(x.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80),done:!!y.done}))}))};
     S.days[k]=S.days[k]?mergeDay(S.days[k],clean):clean;n++}
   if(o.settings&&o.settings.targets){const t=o.settings.targets;S.settings.targets={kcal:num(t.kcal)||2200,p:num(t.p)||140,c:num(t.c)||240,f:num(t.f)||70};
-    if(Array.isArray(o.settings.habits))S.settings.habits=o.settings.habits.filter(h=>h&&h.id).map(h=>({id:String(h.id),t:String(h.t||"").slice(0,80)}));
+    if(Array.isArray(o.settings.habits))S.settings.habits=o.settings.habits.filter(h=>h&&h.id).map(h=>({id:String(h.id),t:String(h.t||"").slice(0,80),subs:(h.subs||[]).filter(y=>y&&y.id).map(y=>({id:String(y.id),t:String(y.t||"").slice(0,80)}))}));if(Array.isArray(o.settings.prio))S.settings.prio=o.settings.prio.map(String).slice(0,400);
     if(typeof o.settings.name==="string")S.settings.name=o.settings.name.slice(0,30);
     if(o.settings.profile)S.settings.profile=o.settings.profile}
   saveLocal();$("#importIn").value="";$("#ioMsg").textContent=n+" jour"+(n>1?"s":"")+" importé"+(n>1?"s":"")+" ✓";render();
