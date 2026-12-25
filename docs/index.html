@@ -303,6 +303,7 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
 
 #addGoal{flex-wrap:wrap}#addGoal #goalIn{flex:1}.due{width:100%;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}.due input{flex:1;min-height:42px}
 .dl{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}.dl.late{color:#d0386a;font-weight:600}.dl.now{color:#b07a00;font-weight:600}html.night .dl.now{color:#ffd46b}html.night .dl.late{color:#ff8fae}
+nav a.navlink{display:grid;place-items:center;gap:2px;color:var(--mute);min-height:56px;padding:4px 0;border-radius:22px;text-decoration:none;font-size:10px}nav a.navlink svg{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -369,7 +370,6 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
       <label class="wk"><input type="checkbox" id="evW"> Chaque semaine</label>
       <button class="btn">Ajouter au calendrier</button>
     </form>
-    <div class="glass outl" id="outl"><b>Outlook</b><span>Bientôt : tes rendez-vous Outlook s'afficheront ici, à côté de tes événements.</span></div>
   </section>
 
   <section id="v-add" hidden>
@@ -447,7 +447,7 @@ nav button{font-size:10px}nav button svg{width:22px;height:22px}
 
 <nav><div class="wrap" id="tabs">
   <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Aujourd'hui</button>
-  <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendrier</button>
+  <a class="navlink" href="ms-outlook://" target="_blank" rel="noopener" aria-label="Ouvrir le calendrier dans Outlook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendrier</a>
   <button data-v="add" class="add"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Ajouter</button>
   <button data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Objectifs</button>
   <button data-v="cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg>Cours</button>
