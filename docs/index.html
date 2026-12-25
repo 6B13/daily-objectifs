@@ -430,19 +430,19 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)!important}
     <div class="glass bigavg">
       <span>Moyenne générale</span>
       <b><span id="avgBig">–</span><small>/20</small></b>
-      <label class="tgt">Objectif <input type="number" inputmode="decimal" step="0.5" min="0" max="20" id="avgTarget"> /20</label>
+      <label class="tgt">Objectif <input type="text" inputmode="decimal" autocomplete="off" step="0.5" min="0" max="20" id="avgTarget"> /20</label>
     </div>
     <h2>Matières</h2>
     <div class="list" id="subjects"></div>
     <h2>Ajouter une matière</h2>
     <form class="glass gf" id="subForm">
-      <div class="row"><input id="sbN" placeholder="Nom, ex : Mathématiques" autocomplete="off" style="flex:2"><label style="flex:1">Coef<input type="number" inputmode="decimal" step="0.5" id="sbC" value="1"></label></div>
+      <div class="row"><input id="sbN" placeholder="Nom, ex : Mathématiques" autocomplete="off" style="flex:2"><label style="flex:1">Coef<input type="text" inputmode="decimal" autocomplete="off" step="0.5" id="sbC" value="1"></label></div>
       <button class="btn">Ajouter la matière</button>
     </form>
     <h2>Ajouter une note</h2>
     <form class="glass gf" id="noteForm">
       <select id="nSub" aria-label="Matière"></select>
-      <div class="row"><label>Note<input type="number" inputmode="decimal" step="0.25" id="nV" placeholder="15"></label><label>Sur<input type="number" inputmode="decimal" id="nMax" value="20"></label><label>Coef<input type="number" inputmode="decimal" step="0.5" id="nC" value="1"></label></div>
+      <div class="row"><label>Note<input type="text" inputmode="decimal" autocomplete="off" step="0.25" id="nV" placeholder="15"></label><label>Sur<input type="text" inputmode="decimal" autocomplete="off" id="nMax" value="20"></label><label>Coef<input type="text" inputmode="decimal" autocomplete="off" step="0.5" id="nC" value="1"></label></div>
       <input id="nL" placeholder="Intitulé (facultatif), ex : Contrôle chapitre 3" autocomplete="off">
       <button class="btn">Ajouter la note</button>
     </form>
@@ -455,13 +455,13 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)!important}
     <form class="glass gf" id="bForm">
       <select id="bAcc" aria-label="Compte"></select>
       <input id="bName" placeholder="Ex : Hôtel de ville niveau 13" autocomplete="off">
-      <div class="row"><label>Jours<input type="number" inputmode="numeric" min="0" id="bD" placeholder="0"></label><label>Heures<input type="number" inputmode="numeric" min="0" id="bH" placeholder="0"></label><label>Minutes<input type="number" inputmode="numeric" min="0" id="bM" placeholder="0"></label></div>
+      <div class="row"><label>Jours<input type="text" inputmode="decimal" autocomplete="off" min="0" id="bD" placeholder="0"></label><label>Heures<input type="text" inputmode="decimal" autocomplete="off" min="0" id="bH" placeholder="0"></label><label>Minutes<input type="text" inputmode="decimal" autocomplete="off" min="0" id="bM" placeholder="0"></label></div>
       <p class="note" id="bEnd" style="margin:0">Entre le temps restant affiché dans le jeu.</p>
       <button class="btn">Lancer</button>
     </form>
     <h2>Ajouter un compte</h2>
     <form class="glass gf" id="aForm">
-      <div class="row"><input id="aName" placeholder="Nom du compte, ex : Principal" autocomplete="off" style="flex:2"><label style="flex:1">Ouvriers<input type="number" inputmode="numeric" min="1" max="10" id="aB" value="5"></label></div>
+      <div class="row"><input id="aName" placeholder="Nom du compte, ex : Principal" autocomplete="off" style="flex:2"><label style="flex:1">Ouvriers<input type="text" inputmode="decimal" autocomplete="off" min="1" max="10" id="aB" value="5"></label></div>
       <button class="btn">Ajouter le compte</button>
     </form>
   </section>
@@ -503,8 +503,8 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)!important}
   <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Modifier</h2><button class="btn2" id="closeEdit">Fermer</button></div>
   <label class="note" style="display:grid;gap:4px;margin-top:14px">Nom<input id="eN"></label>
   <div class="grid4" style="margin-top:10px">
-    <label>kcal<input type="number" inputmode="numeric" id="eK"></label><label>Prot. g<input type="number" inputmode="numeric" id="eP"></label>
-    <label>Gluc. g<input type="number" inputmode="numeric" id="eC"></label><label>Lip. g<input type="number" inputmode="numeric" id="eF"></label></div>
+    <label>kcal<input type="text" inputmode="decimal" autocomplete="off" id="eK"></label><label>Prot. g<input type="text" inputmode="decimal" autocomplete="off" id="eP"></label>
+    <label>Gluc. g<input type="text" inputmode="decimal" autocomplete="off" id="eC"></label><label>Lip. g<input type="text" inputmode="decimal" autocomplete="off" id="eF"></label></div>
   <div class="seg" id="eMeal" aria-label="Repas"></div>
   <div class="seg" id="eScore" aria-label="Note"></div>
   <button class="btn" id="eSave" style="width:100%">Enregistrer</button>
@@ -516,9 +516,9 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)!important}
   <div class="calc">
     <div class="f">
       <label>Sexe<select id="cS"><option value="h">Homme</option><option value="f">Femme</option></select></label>
-      <label>Âge<input type="number" inputmode="numeric" id="cA" placeholder="ans"></label>
-      <label>Poids (kg)<input type="number" inputmode="decimal" id="cW" placeholder="kg"></label>
-      <label>Taille (cm)<input type="number" inputmode="numeric" id="cH" placeholder="cm"></label>
+      <label>Âge<input type="text" inputmode="decimal" autocomplete="off" id="cA" placeholder="ans"></label>
+      <label>Poids (kg)<input type="text" inputmode="decimal" autocomplete="off" id="cW" placeholder="kg"></label>
+      <label>Taille (cm)<input type="text" inputmode="decimal" autocomplete="off" id="cH" placeholder="cm"></label>
     </div>
     <div class="f">
       <label>Activité<select id="cL"><option value="1.2">Sédentaire</option><option value="1.375">Sport 1 à 3 fois/sem.</option><option value="1.55" selected>Sport 3 à 5 fois/sem.</option><option value="1.725">Sport 6 à 7 fois/sem.</option><option value="1.9">Très intense ou métier physique</option></select></label>
@@ -530,10 +530,10 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)!important}
   </div>
   <h3 style="margin-top:18px;font-size:17px">Objectifs nutrition par jour</h3>
   <div class="f">
-    <label>Calories (kcal)<input type="number" inputmode="numeric" id="tK"></label>
-    <label>Protéines (g)<input type="number" inputmode="numeric" id="tP"></label>
-    <label>Glucides (g)<input type="number" inputmode="numeric" id="tC"></label>
-    <label>Lipides (g)<input type="number" inputmode="numeric" id="tF"></label>
+    <label>Calories (kcal)<input type="text" inputmode="decimal" autocomplete="off" id="tK"></label>
+    <label>Protéines (g)<input type="text" inputmode="decimal" autocomplete="off" id="tP"></label>
+    <label>Glucides (g)<input type="text" inputmode="decimal" autocomplete="off" id="tC"></label>
+    <label>Lipides (g)<input type="text" inputmode="decimal" autocomplete="off" id="tF"></label>
   </div>
   <label class="note" style="display:grid;gap:4px">Ton prénom<input id="tName" autocomplete="given-name"></label>
   <h3 style="margin-top:18px;font-size:17px">Analyse des photos par Claude</h3>
@@ -578,7 +578,7 @@ const DEF={name:"",targets:{kcal:2200,p:140,c:240,f:70},habits:[
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const num=v=>{const n=Math.round(Number(v));return isFinite(n)&&n>0?n:0};
+const num=v=>{const n=Math.round(Number(String(v??"").trim().replace(/\s/g,"").replace(",",".")));return isFinite(n)&&n>0?n:0};
 const fmt=n=>Math.round(n).toLocaleString("fr-FR");
 const pad=n=>String(n).padStart(2,"0");
 const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -954,7 +954,7 @@ $("#eDel").addEventListener("click",()=>{const d=day();d.foods=d.foods.filter(f=
 
 /* ---------- calculator ---------- */
 $("#calcGo").addEventListener("click",()=>{
-  const sx=$("#cS").value,a=num($("#cA").value),w=Number($("#cW").value),h=num($("#cH").value),L=Number($("#cL").value),g=$("#cG").value;
+  const sx=$("#cS").value,a=num($("#cA").value),w=Number(String($("#cW").value).replace(",",".")),h=num($("#cH").value),L=Number($("#cL").value),g=$("#cG").value;
   const out=$("#calcOut");out.hidden=false;
   if(!a||!(w>0)||!h){out.textContent="Remplis ton âge, ton poids et ta taille.";return}
   const bmr=10*w+6.25*h-5*a+(sx==="h"?5:-161),tdee=bmr*L;
@@ -997,9 +997,9 @@ function resultForm(r,msg){
    ${msg?`<div class="verdict" id="rVerdict"></div>`:""}
    <label class="note" style="display:grid;gap:4px;margin-top:10px">Nom<input id="rN"></label>
    <div class="grid4" style="margin-top:10px">
-    <label>kcal<input type="number" inputmode="numeric" id="rK"></label><label>Prot. g<input type="number" inputmode="numeric" id="rP"></label>
-    <label>Gluc. g<input type="number" inputmode="numeric" id="rC"></label><label>Lip. g<input type="number" inputmode="numeric" id="rF"></label></div>
-   ${r.per100?`<label class="note" style="display:grid;gap:4px;margin-top:10px">Quantité (g)<input type="number" inputmode="numeric" id="rG" value="${num(r.serving)||100}"></label>`:""}
+    <label>kcal<input type="text" inputmode="decimal" autocomplete="off" id="rK"></label><label>Prot. g<input type="text" inputmode="decimal" autocomplete="off" id="rP"></label>
+    <label>Gluc. g<input type="text" inputmode="decimal" autocomplete="off" id="rC"></label><label>Lip. g<input type="text" inputmode="decimal" autocomplete="off" id="rF"></label></div>
+   ${r.per100?`<label class="note" style="display:grid;gap:4px;margin-top:10px">Quantité (g)<input type="text" inputmode="decimal" autocomplete="off" id="rG" value="${num(r.serving)||100}"></label>`:""}
    <div class="seg" id="mult" aria-label="Quantité" ${r.per100?"hidden":""}>${[0.5,1,1.5,2].map(m=>`<button data-m="${m}" aria-pressed="${m===1}">×${String(m).replace(".",",")}</button>`).join("")}</div>
    <div class="seg" id="mealSeg" aria-label="Repas">${MEALS.map((m,i)=>`<button data-meal="${i}" aria-pressed="${i===meal}">${m}</button>`).join("")}</div>
    <button class="btn" id="rAdd" style="width:100%">${sel===today()?"Ajouter au journal":"Ajouter au "+parse(sel).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric"})}</button>
@@ -1009,7 +1009,7 @@ function resultForm(r,msg){
   const base={k:num(r.kcal),p:num(r.protein),c:num(r.carbs),f:num(r.fat)};
   const fill=m=>{$("#rK").value=Math.round(base.k*m);$("#rP").value=Math.round(base.p*m);$("#rC").value=Math.round(base.c*m);$("#rF").value=Math.round(base.f*m)};
   $("#rN").value=r.name||"";
-  if(r.per100){const g=()=>{const q=Number($("#rG").value)||0;$("#rK").value=Math.round(r.per100.kcal*q/100);$("#rP").value=Math.round(r.per100.p*q/100);$("#rC").value=Math.round(r.per100.c*q/100);$("#rF").value=Math.round(r.per100.f*q/100)};g();$("#rG").addEventListener("input",g)}else fill(1);
+  if(r.per100){const g=()=>{const q=Number(String($("#rG").value).replace(",","."))||0;$("#rK").value=Math.round(r.per100.kcal*q/100);$("#rP").value=Math.round(r.per100.p*q/100);$("#rC").value=Math.round(r.per100.c*q/100);$("#rF").value=Math.round(r.per100.f*q/100)};g();$("#rG").addEventListener("input",g)}else fill(1);
   $("#mult").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of $("#mult").children)x.setAttribute("aria-pressed",x===b);fill(+b.dataset.m)});
   $("#mealSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;meal=+b.dataset.meal;for(const x of $("#mealSeg").children)x.setAttribute("aria-pressed",x===b)});
   $("#rAdd").addEventListener("click",()=>{addFood({name:$("#rN").value.trim()||r.name,kcal:$("#rK").value,p:$("#rP").value,c:$("#rC").value,f:$("#rF").value,score:s,meal});
